@@ -18,11 +18,12 @@ import {
 
 export { regulationSources }
 
-export const RULESET_VERSION = 'MY-EXPORT-2026.12.1'
+export const RULESET_VERSION = 'MY-EXPORT-2026.12.2'
 export const RULESET_REVIEWED = '2026-12-23'
 export const RULESET_NOTES = 'Malaysian export-side requirements across customs, strategic trade, commodity boards, quarantine, health products, environment, transport, origin and finance, with importer-handoff rules for the main destination regimes. Each source in the legal register states how it was checked: read in the official instrument, confirmed through a secondary source, or not independently verified. The schedules of the Customs (Prohibition of Exports) Order 2023 are held as data and matched by tariff code. Licensing regimes are identified from HS-code indicators and the exporter\'s answers; they are prompts to confirm with the responsible authority, not legal determinations.'
 
 export const PREVIOUS_RULESETS = [
+  { version: 'MY-EXPORT-2026.12.1', reviewed: '2026-12-23', notes: 'Same 55 rules and 62 sources. Replaced by a correction: the destination import rule showed the Singapore Customs import-permit page as its legal basis for every destination; it is now cited only for shipments to Singapore. No requirement changed whether it applies.' },
   { version: 'MY-EXPORT-2026.10.1', reviewed: '2026-10-27', notes: 'Ten rules covering the export declaration, prohibited-goods screening, strategic trade, ATIGA origin, MAQIS and Singapore import handoff. Replaced by the full legal register with commodity, health, environment, transport, finance and destination rules.' },
   { version: 'MY-EXPORT-2026.07.2', reviewed: '2026-07-15', notes: 'Prototype checklist of nine fixed items. Replaced by three-way applicability rules and per-rule evidence records.' }
 ]
@@ -439,7 +440,8 @@ export const rules = [
     id: 'DEST-IMPORT-REQUIREMENTS', title: 'Destination import requirements and importer handoff', jurisdiction: 'Destination country', scope: 'All destinations; coverage tier depends on the country', category: 'destination',
     severity: 'high', requiredInputs: ['shipment.destinationCountry', 'buyer.companyName'],
     evidence: handoff('Importer or broker confirmation of destination import permit and clearance arrangements (user-reported handoff record)', 'Import permit / declaration reference (if provided by the importer)'),
-    sourceId: 'sg-import-permit', effective: '2026-02-23', lastReviewed: L,
+    // The cited source is Singapore Customs guidance, so it is shown only for shipments to Singapore.
+    sourceId: 'sg-import-permit', sourceOnlyFor: ['Singapore'], effective: '2026-02-23', lastReviewed: L,
     notes: `Singapore was reviewed against Singapore Customs guidance. ${Object.keys(DESTINATION_COVERAGE).length - 1} other destinations carry importer-handoff profiles that say what the buyer will ask for.`,
     limitations: 'Only Singapore was reviewed against the destination\'s customs authority. Handoff profiles must be confirmed with the importer or a licensed broker. Any destination without a profile is unsupported and requires manual review.',
     evaluate: evaluateDestination
@@ -501,11 +503,13 @@ export function evaluateShipment(shipment, { now = new Date() } = {}) {
   const results = rules.map(rule => {
     let outcome
     try { outcome = rule.evaluate(shipment) } catch (error) { outcome = UNKNOWN(`Rule could not be evaluated: ${error.message}`) }
+    // A source that was reviewed for one destination must not be presented as the legal basis for another.
+    const cite = !rule.sourceOnlyFor || rule.sourceOnlyFor.includes(shipment.shipment?.destinationCountry)
     return {
       ruleId: rule.id, title: rule.title, severity: rule.severity, category: rule.category, jurisdiction: rule.jurisdiction, scope: rule.scope,
       applicability: outcome.applicability, reason: outcome.reason, missing: outcome.missing || [], hints: outcome.hints || [],
       requiredInputs: rule.requiredInputs, evidence: rule.evidence, notes: rule.notes, limitations: rule.limitations,
-      source: sourceById(rule.sourceId), sources: sourcesFor(rule), effective: rule.effective, lastReviewed: rule.lastReviewed
+      source: cite ? sourceById(rule.sourceId) : null, sources: cite ? sourcesFor(rule) : [], effective: cite ? rule.effective : null, lastReviewed: rule.lastReviewed
     }
   })
   const destination = shipment.shipment?.destinationCountry

@@ -46,7 +46,7 @@ function Requirement({ requirement: r, shipment, reload, readOnly, canSubmit, ca
   const spec = r.evidenceSpec || {}
   return <article className={`requirement ${r.applicability}`}>
     <header className="requirement-head" onClick={() => setOpen(o => !o)}>
-      <div className="requirement-title"><Badge status={r.severity}/><div><h3>{r.title}</h3><small>{CATEGORY_LABELS[r.category] || r.jurisdiction} · {r.source?.agency || r.jurisdiction}</small>{!open && r.applicability !== 'not_applicable' && <small className="requirement-summary">{r.reason}</small>}</div></div>
+      <div className="requirement-title"><Badge status={r.severity}/><div><h3>{r.title}</h3><small>{[...new Set([CATEGORY_LABELS[r.category] || r.jurisdiction, r.source?.agency || r.jurisdiction])].join(' · ')}</small>{!open && r.applicability !== 'not_applicable' && <small className="requirement-summary">{r.reason}</small>}</div></div>
       <div className="requirement-status"><Badge status={r.applicability}/>{e && <Badge status={e.status} label={e.statusLabel}/>}{r.advisory && <Badge status="info" label="Information only"/>}<button type="button" className="icon-btn" aria-label={open ? 'Collapse' : 'Expand'} aria-expanded={open}>{open ? <ChevronUp size={16}/> : <ChevronDown size={16}/>}</button></div>
     </header>
     {open && <div className="requirement-body">
@@ -55,7 +55,7 @@ function Requirement({ requirement: r, shipment, reload, readOnly, canSubmit, ca
       {r.hints?.length > 0 && <Notice tone="info" title="Indicators from the shipment data">{r.hints.join(' ')}</Notice>}
       <dl className="facts compact">
         <div><dt>{r.advisory ? 'What to keep' : 'Evidence expected'}</dt><dd>{spec.label}</dd></div>
-        <div><dt>Legal basis</dt><dd>{(r.sources?.length ? r.sources : [r.source]).filter(Boolean).map(source => <span className="source-line" key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.agency}: {source.title} <ExternalLink size={12} aria-hidden="true"/></a><small>{source.law}{source.verification && source.verification !== 'official' ? ` · ${source.verification === 'secondary' ? 'checked against a secondary source' : 'not independently verified'}` : ''} · reviewed {fmtDate(source.reviewed)}</small></span>)}{r.effective ? <small>Effective {r.effective}</small> : null}</dd></div>
+        <div><dt>Legal basis</dt><dd>{(r.sources?.length ? r.sources : [r.source]).filter(Boolean).map(source => <span className="source-line" key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.agency}: {source.title} <ExternalLink size={12} aria-hidden="true"/></a><small>{source.law}{source.verification && source.verification !== 'official' ? ` · ${source.verification === 'secondary' ? 'checked against a secondary source' : 'not independently verified'}` : ''} · reviewed {fmtDate(source.reviewed)}</small></span>)}{!r.sources?.length && !r.source ? <small>No official source has been reviewed for this destination. Confirm the requirements with the importer or a licensed customs broker.</small> : null}{r.effective ? <small>Effective {r.effective}</small> : null}</dd></div>
         <div><dt>Notes</dt><dd>{r.notes}</dd></div>
         <div><dt>Limitations</dt><dd className="muted">{r.limitations}</dd></div>
       </dl>

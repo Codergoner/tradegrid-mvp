@@ -14,3 +14,6 @@ npm-debug.log*
 /outputs/
 /work/
 /backups
+# Returned validation sheets contain participants' answers: keep them out of the public repository.
+/docs/evidence/validation/*/responses/*
+!/docs/evidence/validation/*/responses/.gitkeep

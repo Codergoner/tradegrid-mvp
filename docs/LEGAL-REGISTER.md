@@ -1,6 +1,6 @@
 # Legal register
 
-Generated from the ruleset data by `npm run register`. Ruleset **MY-EXPORT-2026.12.1**, reviewed 2026-12-23.
+Generated from the ruleset data by `npm run register`. Ruleset **MY-EXPORT-2026.12.2**, reviewed 2026-12-23.
 
 This register lists every Act, order and official procedure the rules engine draws on, the rules built on each, and how each source was checked. It is an aid to preparation. It is not legal advice, and a review date is not proof that a provision is still current.
 

@@ -32,10 +32,11 @@ TradeGrid is a preparation and record-keeping workspace. It never grants customs
 ## Known limitations
 
 ### Regulatory content
-- The ruleset (`MY-EXPORT-2026.12.1`) was reviewed on 2026-12-23. Rules and lists change; the review date is metadata, not assurance. A responsible person should re-review before and during a pilot.
+- The ruleset (`MY-EXPORT-2026.12.2`) was reviewed on 2026-12-23. Rules and lists change; the review date is metadata, not assurance. A responsible person should re-review before and during a pilot.
 - Six sources rest on a secondary source because the official text could not be reached: the Malaysian Cocoa Board, the Malaysian Pepper Board, plant quarantine, halal certification, non-preferential certificates of origin and China's GACC registration. They are marked in the register.
 - The MITI website could not be reached during the review, so Strategic Trade Act detail rests on the Act and its orders as published by the Attorney General's Chambers, not on MITI's guidance pages.
 - HS indicators are a screening aid. A "specific" indicator means the Order or the Act prints that code for the regime; it does not decide the legal question, and the absence of an indicator does not mean no licence is needed.
+- The evaluation has no scenario that should trigger three of the rules (Chemical Weapons Convention chemicals, heritage items and biological materials), so for those it only shows that the rule stays silent when it should. No rule has yet been checked by an export practitioner; the kit for that is in `docs/evidence/validation/`.
 - The export-duty indicators come from an automated scan of the Customs Duties Order 2025 and should be spot-checked. No duty is calculated.
 - The tariff codes assigned to the First Schedule (absolute prohibitions) are TradeGrid's own, because the Order prints none for those goods.
 - Many items of the Order apply to one territory only, and Sabah and Sarawak often have their own authority. The Order table shows this, but the rules do not ask which territory the goods leave from.

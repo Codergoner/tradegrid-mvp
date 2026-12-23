@@ -1,0 +1,6084 @@
+{
+  "ruleset": "MY-EXPORT-2026.12.2",
+  "scenarios": 50,
+  "requirements": 55,
+  "decisions": 2750,
+  "commonRequirements": [
+    "MY-COMMERCIAL-DOCUMENTS",
+    "MY-HS-CLASSIFICATION",
+    "MY-CUSTOMS-K2-DECLARATION",
+    "MY-PROHIBITED-RESTRICTED-SCREENING",
+    "MY-CUSTOMS-RECORD-KEEPING",
+    "MY-END-USER-SANCTIONS-SCREENING",
+    "MY-TRANSPORT-DOCUMENT",
+    "MY-BNM-EXPORT-PROCEEDS",
+    "MY-LHDN-E-INVOICE",
+    "DEST-IMPORT-REQUIREMENTS"
+  ],
+  "versions": [
+    {
+      "key": "july",
+      "label": "July 2026 prototype",
+      "version": "MY-EXPORT-2026.07.2",
+      "rules": 9,
+      "ruleUnit": "checklist items",
+      "sources": 6,
+      "requirementsCovered": 8,
+      "expected": 635,
+      "raised": 219,
+      "notCovered": 364,
+      "notRaised": 52,
+      "clearExpected": 2115,
+      "overFlagged": 4,
+      "exactOnCovered": 343,
+      "decisionsOnCovered": 400,
+      "scenariosComplete": 0,
+      "critical": {
+        "expected": 229,
+        "raised": 117
+      },
+      "common": {
+        "expected": 500,
+        "raised": 199
+      },
+      "specific": {
+        "expected": 135,
+        "raised": 20
+      },
+      "byArea": {
+        "customs": {
+          "expected": 254,
+          "raised": 151
+        },
+        "fiscal": {
+          "expected": 107,
+          "raised": 0
+        },
+        "strategic": {
+          "expected": 63,
+          "raised": 5
+        },
+        "commodity": {
+          "expected": 22,
+          "raised": 0
+        },
+        "agriculture": {
+          "expected": 36,
+          "raised": 12
+        },
+        "health": {
+          "expected": 15,
+          "raised": 0
+        },
+        "environment": {
+          "expected": 8,
+          "raised": 0
+        },
+        "resources": {
+          "expected": 3,
+          "raised": 0
+        },
+        "culture": {
+          "expected": 2,
+          "raised": 0
+        },
+        "transport": {
+          "expected": 62,
+          "raised": 48
+        },
+        "origin": {
+          "expected": 4,
+          "raised": 3
+        },
+        "destination": {
+          "expected": 59,
+          "raised": 0
+        }
+      },
+      "misses": [
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-FISHERIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-PADI-RICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-MPB-PEPPER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-TRANSPORT-DOCUMENT",
+          "why": "not raised"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "DEST-US-FDA-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-LKM-COCOA",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-PESTICIDES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-ODS-HFC",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-MITI-SCRAP",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "DEST-EU-CBAM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-NON-PREFERENTIAL-ORIGIN",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-ISRAEL-EXPORT-LICENCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-EXCISE-GOODS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-TRANSPORT-DOCUMENT",
+          "why": "not raised"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "why": "not raised"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CWC-CHEMICALS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LKM-COCOA",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MPB-PEPPER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-PADI-RICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "why": "not raised"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FISHERIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-PESTICIDES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MITI-SCRAP",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ODS-HFC",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-HERITAGE-ANTIQUITIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-BIOLOGICAL-MATERIALS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-EXCISE-GOODS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "why": "not covered"
+        }
+      ],
+      "overFlags": [
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "actual": "applies"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "actual": "applies"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "actual": "applies"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "actual": "applies"
+        }
+      ],
+      "differences": [
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "not_applicable",
+          "actual": "applies"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-TRANSPORT-DOCUMENT",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "not_applicable",
+          "actual": "applies"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "not_applicable",
+          "actual": "applies"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-PREFERENTIAL-ORIGIN",
+          "expected": "unknown",
+          "actual": "applies"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "not_applicable",
+          "actual": "applies"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-TRANSPORT-DOCUMENT",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-HS-CLASSIFICATION",
+          "expected": "applies",
+          "actual": "not_applicable"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "unknown",
+          "actual": "not_applicable"
+        }
+      ]
+    },
+    {
+      "key": "october",
+      "label": "October 2026 engine",
+      "version": "MY-EXPORT-2026.10.1",
+      "rules": 10,
+      "ruleUnit": "rules",
+      "sources": 8,
+      "requirementsCovered": 10,
+      "expected": 635,
+      "raised": 325,
+      "notCovered": 309,
+      "notRaised": 1,
+      "clearExpected": 2115,
+      "overFlagged": 0,
+      "exactOnCovered": 462,
+      "decisionsOnCovered": 500,
+      "scenariosComplete": 0,
+      "critical": {
+        "expected": 229,
+        "raised": 118
+      },
+      "common": {
+        "expected": 500,
+        "raised": 300
+      },
+      "specific": {
+        "expected": 135,
+        "raised": 25
+      },
+      "byArea": {
+        "customs": {
+          "expected": 254,
+          "raised": 200
+        },
+        "fiscal": {
+          "expected": 107,
+          "raised": 0
+        },
+        "strategic": {
+          "expected": 63,
+          "raised": 5
+        },
+        "commodity": {
+          "expected": 22,
+          "raised": 0
+        },
+        "agriculture": {
+          "expected": 36,
+          "raised": 13
+        },
+        "health": {
+          "expected": 15,
+          "raised": 4
+        },
+        "environment": {
+          "expected": 8,
+          "raised": 0
+        },
+        "resources": {
+          "expected": 3,
+          "raised": 0
+        },
+        "culture": {
+          "expected": 2,
+          "raised": 0
+        },
+        "transport": {
+          "expected": 62,
+          "raised": 50
+        },
+        "origin": {
+          "expected": 4,
+          "raised": 3
+        },
+        "destination": {
+          "expected": 59,
+          "raised": 50
+        }
+      },
+      "misses": [
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-parts-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-FISHERIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-PADI-RICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "sugar-indonesia-atiga",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-MPB-PEPPER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "fresh-ginger-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "DEST-US-FDA-FOOD",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-LKM-COCOA",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-PESTICIDES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-ODS-HFC",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "used-laptops-nigeria",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "new-laptops-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "machine-tool-unscreened",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-MITI-SCRAP",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "silica-sand-singapore",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cement-bangladesh",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "DEST-EU-CBAM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-NON-PREFERENTIAL-ORIGIN",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "DEST-EU-EUDR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-ISRAEL-EXPORT-LICENCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "any-goods-israel",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "free-zone-export",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "medicine-myanmar",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-EXCISE-GOODS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "whisky-re-export-thailand",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "x-ray-indonesia",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "firearm-parts-philippines",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "general-goods-iran",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-EXPORT-DUTY",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CUSTOMS-RECORD-KEEPING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-END-USER-SANCTIONS-SCREENING",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CWC-CHEMICALS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LGM-RUBBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MTIB-TIMBER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LKM-COCOA",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MPB-PEPPER",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-PADI-RICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FISHERIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CITES-WILDLIFE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-HALAL-CLAIM",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-PESTICIDES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "why": "not raised"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MITI-SCRAP",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-ODS-HFC",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-MINERALS-SAND",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-HERITAGE-ANTIQUITIES",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-BIOLOGICAL-MATERIALS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-EXCISE-GOODS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-BNM-EXPORT-PROCEEDS",
+          "why": "not covered"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-LHDN-E-INVOICE",
+          "why": "not covered"
+        }
+      ],
+      "overFlags": [],
+      "differences": [
+        {
+          "scenario": "crude-palm-oil-netherlands",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "medical-gloves-usa",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "plywood-australia",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "sawlogs-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "frozen-durian-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "frozen-fruit-draft",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "frozen-tuna-spain",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "birds-nest-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "rice-brunei-halal",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "black-pepper-germany",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "biscuits-usa",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "leather-italy",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "cocoa-beans-belgium",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "canned-pineapple-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "acetone-thailand",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "paraquat-vietnam",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "hfc-refrigerant-india",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "cfc-bangladesh",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "e-waste-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "integrated-circuits-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "copper-scrap-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "tin-ore-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "steel-coil-germany",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "furniture-usa-coo",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "furniture-netherlands",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "MY-PREFERENTIAL-ORIGIN",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "televisions-japan-rcep",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "atiga-claim-japan",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "cosmetics-saudi-halal",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "rough-diamonds-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "agarwood-uae",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "lithium-batteries-air",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "kenaf-fibre-china",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "live-cattle-brunei",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "rubber-declared-not-rubber",
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "expected": "applies",
+          "actual": "unknown"
+        },
+        {
+          "scenario": "no-hs-code-draft",
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "expected": "unknown",
+          "actual": "not_applicable"
+        }
+      ]
+    },
+    {
+      "key": "current",
+      "label": "Current engine",
+      "version": "MY-EXPORT-2026.12.2",
+      "rules": 55,
+      "ruleUnit": "rules",
+      "sources": 62,
+      "requirementsCovered": 55,
+      "expected": 635,
+      "raised": 635,
+      "notCovered": 0,
+      "notRaised": 0,
+      "clearExpected": 2115,
+      "overFlagged": 0,
+      "exactOnCovered": 2750,
+      "decisionsOnCovered": 2750,
+      "scenariosComplete": 50,
+      "critical": {
+        "expected": 229,
+        "raised": 229
+      },
+      "common": {
+        "expected": 500,
+        "raised": 500
+      },
+      "specific": {
+        "expected": 135,
+        "raised": 135
+      },
+      "byArea": {
+        "customs": {
+          "expected": 254,
+          "raised": 254
+        },
+        "fiscal": {
+          "expected": 107,
+          "raised": 107
+        },
+        "strategic": {
+          "expected": 63,
+          "raised": 63
+        },
+        "commodity": {
+          "expected": 22,
+          "raised": 22
+        },
+        "agriculture": {
+          "expected": 36,
+          "raised": 36
+        },
+        "health": {
+          "expected": 15,
+          "raised": 15
+        },
+        "environment": {
+          "expected": 8,
+          "raised": 8
+        },
+        "resources": {
+          "expected": 3,
+          "raised": 3
+        },
+        "culture": {
+          "expected": 2,
+          "raised": 2
+        },
+        "transport": {
+          "expected": 62,
+          "raised": 62
+        },
+        "origin": {
+          "expected": 4,
+          "raised": 4
+        },
+        "destination": {
+          "expected": 59,
+          "raised": 59
+        }
+      },
+      "misses": [],
+      "overFlags": [],
+      "differences": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "steel-parts-singapore",
+      "title": "Steel fabricated parts to Singapore, every question answered",
+      "expected": 10,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 10
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "crude-palm-oil-netherlands",
+      "title": "Crude palm oil to the Netherlands",
+      "expected": 14,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 14
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MPOB-PALM-OIL",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-EU-EUDR"
+        ],
+        "october": [
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MPOB-PALM-OIL",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-EU-EUDR"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "medical-gloves-usa",
+      "title": "Nitrile examination gloves to the United States",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LGM-RUBBER",
+          "MY-MEDICAL-DEVICE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LGM-RUBBER",
+          "MY-MEDICAL-DEVICE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "plywood-australia",
+      "title": "Plywood to Australia on wooden pallets",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MTIB-TIMBER",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MTIB-TIMBER",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "sawlogs-japan",
+      "title": "Sawlogs to Japan, species not yet checked against CITES",
+      "expected": 14,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 14
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MTIB-TIMBER",
+          "MY-CITES-WILDLIFE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MTIB-TIMBER",
+          "MY-CITES-WILDLIFE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "frozen-durian-china",
+      "title": "Frozen durian to China with a health certificate requested",
+      "expected": 14,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 14
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "frozen-fruit-draft",
+      "title": "Frozen fruit to China, saved as a draft with no screening answers",
+      "expected": 19,
+      "raised": {
+        "july": 6,
+        "october": 8,
+        "current": 19
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LPNM-PINEAPPLE",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-HALAL-CLAIM",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LPNM-PINEAPPLE",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-HALAL-CLAIM",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "frozen-tuna-spain",
+      "title": "Frozen tuna to Spain",
+      "expected": 13,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FISHERIES",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FISHERIES",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "birds-nest-china",
+      "title": "Edible bird's nest to China",
+      "expected": 14,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 14
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-CN-GACC-FOOD"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "rice-brunei-halal",
+      "title": "Rice to Brunei, labelled halal",
+      "expected": 13,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-PADI-RICE",
+          "MY-HALAL-CLAIM",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-PADI-RICE",
+          "MY-HALAL-CLAIM",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "sugar-indonesia-atiga",
+      "title": "Refined sugar to Indonesia with an ATIGA claim",
+      "expected": 12,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "black-pepper-germany",
+      "title": "Black pepper to Germany",
+      "expected": 12,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MPB-PEPPER",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MPB-PEPPER",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "fresh-ginger-singapore",
+      "title": "Fresh ginger to Singapore",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-TRANSPORT-DOCUMENT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "biscuits-usa",
+      "title": "Packaged biscuits to the United States",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-US-FDA-FOOD"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-US-FDA-FOOD"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "leather-italy",
+      "title": "Tanned bovine leather to Italy, animal-product question not answered",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-EU-EUDR"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-EU-EUDR"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "cocoa-beans-belgium",
+      "title": "Cocoa beans to Belgium",
+      "expected": 13,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LKM-COCOA",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-EU-EUDR"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LKM-COCOA",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-EU-EUDR"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "canned-pineapple-uae",
+      "title": "Canned pineapple to the United Arab Emirates, labelled halal",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LPNM-PINEAPPLE",
+          "MY-HALAL-CLAIM",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LPNM-PINEAPPLE",
+          "MY-HALAL-CLAIM",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "acetone-thailand",
+      "title": "Acetone in drums to Thailand",
+      "expected": 13,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-POISONS-DRUGS-PRECURSORS",
+          "MY-CHEMICALS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-POISONS-DRUGS-PRECURSORS",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "paraquat-vietnam",
+      "title": "Paraquat herbicide to Vietnam",
+      "expected": 13,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-PESTICIDES",
+          "MY-CHEMICALS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-PESTICIDES",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "hfc-refrigerant-india",
+      "title": "HFC-134a refrigerant gas to India",
+      "expected": 13,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CHEMICALS-SCREENING",
+          "MY-ODS-HFC",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ODS-HFC",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "cfc-bangladesh",
+      "title": "CFC-12 refrigerant to Bangladesh",
+      "expected": 13,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-ABSOLUTE-PROHIBITION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CHEMICALS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-ABSOLUTE-PROHIBITION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "e-waste-japan",
+      "title": "Electronic scrap to Japan for recovery",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "used-laptops-nigeria",
+      "title": "Used laptops to Nigeria",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "new-laptops-singapore",
+      "title": "New laptops to Singapore, used-equipment question not answered",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "integrated-circuits-china",
+      "title": "Integrated circuits to China, declared as possible strategic items",
+      "expected": 11,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "machine-tool-unscreened",
+      "title": "CNC machining centre to Vietnam, strategic screening not done",
+      "expected": 11,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "copper-scrap-china",
+      "title": "Copper scrap to China",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MITI-SCRAP",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MITI-SCRAP",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "tin-ore-china",
+      "title": "Tin ore concentrate to China",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MINERALS-SAND",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MINERALS-SAND",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "silica-sand-singapore",
+      "title": "Silica sand to Singapore",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MINERALS-SAND",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-MINERALS-SAND",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "cement-bangladesh",
+      "title": "Portland cement to Bangladesh",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "steel-coil-germany",
+      "title": "Hot-rolled steel coil to Germany",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-EU-CBAM"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-EU-CBAM"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "furniture-usa-coo",
+      "title": "Wooden furniture to the United States with a non-preferential certificate of origin",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-NON-PREFERENTIAL-ORIGIN",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-NON-PREFERENTIAL-ORIGIN",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "furniture-netherlands",
+      "title": "Wooden furniture to the Netherlands",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS",
+          "DEST-EU-EUDR"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-EU-EUDR"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "televisions-japan-rcep",
+      "title": "New televisions to Japan with an RCEP claim",
+      "expected": 11,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "atiga-claim-japan",
+      "title": "ATIGA claimed for a shipment to Japan",
+      "expected": 11,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "any-goods-israel",
+      "title": "Ordinary goods to Israel",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ISRAEL-EXPORT-LICENCE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ISRAEL-EXPORT-LICENCE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "free-zone-export",
+      "title": "Electronics exported from a free zone",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-SPECIAL-PROCEDURE",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-SPECIAL-PROCEDURE",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "medicine-myanmar",
+      "title": "Paracetamol tablets to Myanmar",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "cosmetics-saudi-halal",
+      "title": "Skincare products to Saudi Arabia, labelled halal, product type not confirmed",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-HALAL-CLAIM",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-HALAL-CLAIM",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "whisky-re-export-thailand",
+      "title": "Imported whisky re-exported to Thailand",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-SPECIAL-PROCEDURE",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-EXCISE-GOODS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-SPECIAL-PROCEDURE",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-EXCISE-GOODS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "x-ray-indonesia",
+      "title": "Medical X-ray apparatus to Indonesia",
+      "expected": 12,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-RADIOACTIVE-NUCLEAR",
+          "MY-MEDICAL-DEVICE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-RADIOACTIVE-NUCLEAR",
+          "MY-MEDICAL-DEVICE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "firearm-parts-philippines",
+      "title": "Firearm parts to the Philippines",
+      "expected": 12,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ARMS-EXPLOSIVES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ARMS-EXPLOSIVES",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "rough-diamonds-uae",
+      "title": "Rough diamonds to the United Arab Emirates",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-KIMBERLEY-DIAMONDS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-KIMBERLEY-DIAMONDS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "agarwood-uae",
+      "title": "Agarwood chips to the United Arab Emirates",
+      "expected": 12,
+      "raised": {
+        "july": 5,
+        "october": 7,
+        "current": 12
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CITES-WILDLIFE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-CITES-WILDLIFE",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "lithium-batteries-air",
+      "title": "Lithium-ion batteries by air to Hong Kong, declared as not dangerous goods",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "kenaf-fibre-china",
+      "title": "Kenaf fibre to China",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LKTN-TOBACCO-KENAF",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LKTN-TOBACCO-KENAF",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "live-cattle-brunei",
+      "title": "Live cattle to Brunei",
+      "expected": 13,
+      "raised": {
+        "july": 4,
+        "october": 7,
+        "current": 13
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-TRANSPORT-DOCUMENT",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "general-goods-iran",
+      "title": "Ordinary goods to Iran",
+      "expected": 10,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 10
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "rubber-declared-not-rubber",
+      "title": "Technically specified rubber to China, declared by the exporter as not rubber",
+      "expected": 11,
+      "raised": {
+        "july": 4,
+        "october": 6,
+        "current": 11
+      },
+      "missing": {
+        "july": [
+          "MY-HS-CLASSIFICATION",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LGM-RUBBER",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-LGM-RUBBER",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    },
+    {
+      "id": "no-hs-code-draft",
+      "title": "Draft with no HS code and no screening answers",
+      "expected": 47,
+      "raised": {
+        "july": 6,
+        "october": 8,
+        "current": 47
+      },
+      "missing": {
+        "july": [
+          "MY-ABSOLUTE-PROHIBITION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ARMS-EXPLOSIVES",
+          "MY-CWC-CHEMICALS",
+          "MY-RADIOACTIVE-NUCLEAR",
+          "MY-KIMBERLEY-DIAMONDS",
+          "MY-MPOB-PALM-OIL",
+          "MY-LGM-RUBBER",
+          "MY-MTIB-TIMBER",
+          "MY-LKM-COCOA",
+          "MY-MPB-PEPPER",
+          "MY-LPNM-PINEAPPLE",
+          "MY-LKTN-TOBACCO-KENAF",
+          "MY-PADI-RICE",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-MAQIS-PLANT-ANIMAL",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-FISHERIES",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-CITES-WILDLIFE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-HALAL-CLAIM",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-POISONS-DRUGS-PRECURSORS",
+          "MY-MEDICAL-DEVICE",
+          "MY-PESTICIDES",
+          "MY-CHEMICALS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-MITI-SCRAP",
+          "MY-ODS-HFC",
+          "MY-MINERALS-SAND",
+          "MY-HERITAGE-ANTIQUITIES",
+          "MY-BIOLOGICAL-MATERIALS",
+          "MY-EXCISE-GOODS",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE",
+          "DEST-IMPORT-REQUIREMENTS"
+        ],
+        "october": [
+          "MY-ABSOLUTE-PROHIBITION",
+          "MY-EXPORT-DUTY",
+          "MY-CUSTOMS-RECORD-KEEPING",
+          "MY-END-USER-SANCTIONS-SCREENING",
+          "MY-ARMS-EXPLOSIVES",
+          "MY-CWC-CHEMICALS",
+          "MY-RADIOACTIVE-NUCLEAR",
+          "MY-KIMBERLEY-DIAMONDS",
+          "MY-MPOB-PALM-OIL",
+          "MY-LGM-RUBBER",
+          "MY-MTIB-TIMBER",
+          "MY-LKM-COCOA",
+          "MY-MPB-PEPPER",
+          "MY-LPNM-PINEAPPLE",
+          "MY-LKTN-TOBACCO-KENAF",
+          "MY-PADI-RICE",
+          "MY-CONTROLLED-SUPPLIES",
+          "MY-DVS-ANIMAL-PRODUCTS",
+          "MY-FISHERIES",
+          "MY-FAMA-FRESH-PRODUCE",
+          "MY-CITES-WILDLIFE",
+          "MY-FOOD-HEALTH-CERTIFICATE",
+          "MY-HALAL-CLAIM",
+          "MY-NPRA-PHARMA-COSMETICS",
+          "MY-POISONS-DRUGS-PRECURSORS",
+          "MY-MEDICAL-DEVICE",
+          "MY-PESTICIDES",
+          "MY-CHEMICALS-SCREENING",
+          "MY-SCHEDULED-WASTE",
+          "MY-MITI-SCRAP",
+          "MY-ODS-HFC",
+          "MY-MINERALS-SAND",
+          "MY-HERITAGE-ANTIQUITIES",
+          "MY-BIOLOGICAL-MATERIALS",
+          "MY-EXCISE-GOODS",
+          "MY-DANGEROUS-GOODS-TRANSPORT",
+          "MY-WOOD-PACKAGING-ISPM15",
+          "MY-BNM-EXPORT-PROCEEDS",
+          "MY-LHDN-E-INVOICE"
+        ],
+        "current": []
+      }
+    }
+  ],
+  "sensitivity": {
+    "julyCreditedWithHsClassificationEverywhere": {
+      "raised": 268,
+      "expected": 635
+    }
+  },
+  "baselineChecksums": {
+    "v1-july/compliance.js": "3bb71bdbf11cc9426c3481a4652bb6ca650b59f5cec573f09f959290b7ab1bfc",
+    "v2-october/rules.js": "3bb8d09a4e9ef4b35ee0853426050c2afcbd4c97b0d91999141f591fa71f5b6f",
+    "v2-october/reference.js": "7b7d8e15265b3b70bb7b43f9d4ea22b3584b48fb87edbcb313991b00a3a69ab6",
+    "v2-october/shipment.js": "4cbb9e349c199f84dabb77d75213376b89b84cbce6ba4d744675df683460ed7c"
+  }
+}

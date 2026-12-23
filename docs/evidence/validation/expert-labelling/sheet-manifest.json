@@ -1,0 +1,114 @@
+{
+  "ruleset": "MY-EXPORT-2026.12.2",
+  "scenarios": [
+    {
+      "code": "S01",
+      "id": "crude-palm-oil-netherlands"
+    },
+    {
+      "code": "S02",
+      "id": "medical-gloves-usa"
+    },
+    {
+      "code": "S03",
+      "id": "plywood-australia"
+    },
+    {
+      "code": "S04",
+      "id": "sawlogs-japan"
+    },
+    {
+      "code": "S05",
+      "id": "frozen-durian-china"
+    },
+    {
+      "code": "S06",
+      "id": "frozen-tuna-spain"
+    },
+    {
+      "code": "S07",
+      "id": "birds-nest-china"
+    },
+    {
+      "code": "S08",
+      "id": "rice-brunei-halal"
+    },
+    {
+      "code": "S09",
+      "id": "sugar-indonesia-atiga"
+    },
+    {
+      "code": "S10",
+      "id": "black-pepper-germany"
+    },
+    {
+      "code": "S11",
+      "id": "biscuits-usa"
+    },
+    {
+      "code": "S12",
+      "id": "cocoa-beans-belgium"
+    },
+    {
+      "code": "S13",
+      "id": "canned-pineapple-uae"
+    },
+    {
+      "code": "S14",
+      "id": "acetone-thailand"
+    },
+    {
+      "code": "S15",
+      "id": "paraquat-vietnam"
+    },
+    {
+      "code": "S16",
+      "id": "hfc-refrigerant-india"
+    },
+    {
+      "code": "S17",
+      "id": "cfc-bangladesh"
+    },
+    {
+      "code": "S18",
+      "id": "e-waste-japan"
+    },
+    {
+      "code": "S19",
+      "id": "copper-scrap-china"
+    },
+    {
+      "code": "S20",
+      "id": "tin-ore-china"
+    },
+    {
+      "code": "S21",
+      "id": "steel-coil-germany"
+    },
+    {
+      "code": "S22",
+      "id": "furniture-usa-coo"
+    },
+    {
+      "code": "S23",
+      "id": "any-goods-israel"
+    },
+    {
+      "code": "S24",
+      "id": "whisky-re-export-thailand"
+    },
+    {
+      "code": "S25",
+      "id": "firearm-parts-philippines"
+    }
+  ],
+  "notExercised": [
+    "MY-CWC-CHEMICALS",
+    "MY-RADIOACTIVE-NUCLEAR",
+    "MY-KIMBERLEY-DIAMONDS",
+    "MY-LKTN-TOBACCO-KENAF",
+    "MY-NPRA-PHARMA-COSMETICS",
+    "MY-HERITAGE-ANTIQUITIES",
+    "MY-BIOLOGICAL-MATERIALS"
+  ]
+}

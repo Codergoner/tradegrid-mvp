@@ -98,3 +98,16 @@ test('the legacy checklist view still works for prototype-shaped and current rec
   assert.ok(checklist.items.some(i => i.status === 'Review Required'))
   assert.equal(buildComplianceChecklist(completeShipment()).items.length, rules.length)
 })
+
+test('the destination rule cites Singapore Customs only for shipments to Singapore', () => {
+  const to = country => { const s = completeShipment(); s.shipment.destinationCountry = country; s.buyer.country = country; return evaluateShipment(s).results.find(r => r.ruleId === 'DEST-IMPORT-REQUIREMENTS') }
+  const singapore = to('Singapore'), australia = to('Australia')
+  assert.equal(singapore.source.id, 'sg-import-permit'); assert.ok(singapore.sources.length >= 1); assert.equal(singapore.effective, '2026-02-23')
+  assert.equal(australia.applicability, 'applies')
+  assert.equal(australia.source, null, 'a source reviewed for Singapore is not shown as the legal basis for Australia')
+  assert.deepEqual(australia.sources, []); assert.equal(australia.effective, null)
+  // Every other rule still carries its source.
+  const all = evaluateShipment((() => { const s = completeShipment(); s.shipment.destinationCountry = 'Australia'; return s })()).results
+  assert.ok(all.filter(r => r.ruleId !== 'DEST-IMPORT-REQUIREMENTS').every(r => r.source && r.sources.length >= 1))
+})
+

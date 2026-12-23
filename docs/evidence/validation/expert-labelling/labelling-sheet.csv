@@ -1,0 +1,60 @@
+﻿requirement_id,section,area,requirement,EVERY,S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25
+,,,Shipment (see the scenario cards),,Crude palm oil in bulk to Netherlands,Nitrile examination gloves to United States,Tropical hardwood plywood to Australia,Tropical sawlogs to Japan,Frozen durian pulp to China,Frozen yellowfin tuna to Spain,Cleaned edible bird's nest to China,Milled rice to Brunei,Refined white sugar to Indonesia,"Black pepper, whole to Germany",Sweet biscuits to United States,Fermented dried cocoa beans to Belgium,Canned pineapple slices to United Arab Emirates,"Acetone, technical grade to Thailand",Paraquat dichloride herbicide to Vietnam,HFC-134a refrigerant in cylinders to India,CFC-12 refrigerant in cylinders to Bangladesh,Printed circuit board scrap to Japan,Copper wire scrap to China,Tin ore concentrate to China,Hot-rolled steel coil to Germany,Rubberwood dining tables to United States,Steel brackets to Israel,Blended Scotch whisky to Thailand,Shotgun barrels to Philippines
+MY-COMMERCIAL-DOCUMENTS,A,Customs procedure,Commercial invoice and packing list prepared internally,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-HS-CLASSIFICATION,A,Customs procedure,HS code supplied and confirmed for every product line,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-CUSTOMS-K2-DECLARATION,A,Customs procedure,Export declaration (Customs Form No. 2) lodged before export,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-PROHIBITED-RESTRICTED-SCREENING,A,Customs procedure,Goods screened against the Customs (Prohibition of Exports) Order 2023,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-CUSTOMS-RECORD-KEEPING,A,Customs procedure,Export records kept for seven years,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-END-USER-SANCTIONS-SCREENING,A,"Strategic trade, sanctions and arms","Buyer, consignee and end-user screened against restricted-party and sanctions lists",,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-TRANSPORT-DOCUMENT,A,Transport and packaging,Carrier transport document for the selected mode,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-BNM-EXPORT-PROCEEDS,A,"Duties, payment and tax",Export proceeds received in Malaysia within six months,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-LHDN-E-INVOICE,A,"Duties, payment and tax",e-Invoice issued for the export sale,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+DEST-IMPORT-REQUIREMENTS,A,Destination requirements,Destination import requirements and importer handoff,,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+MY-SPECIAL-PROCEDURE,B,Customs procedure,"Free zone, licensed warehouse, re-export or transhipment conditions",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-ABSOLUTE-PROHIBITION,B,Customs procedure,Goods whose export is absolutely prohibited,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-EXPORT-DUTY,B,"Duties, payment and tax",Export duty checked and declared,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-STA-STRATEGIC-ITEMS,B,"Strategic trade, sanctions and arms",Strategic Trade Act 2010 permit for strategic items or controlled end-use,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-ISRAEL-EXPORT-LICENCE,B,"Strategic trade, sanctions and arms",MITI export licence for any goods to Israel,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-ARMS-EXPLOSIVES,B,"Strategic trade, sanctions and arms","Export licence for arms, ammunition, explosives or military-pattern goods",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-CWC-CHEMICALS,B,"Strategic trade, sanctions and arms",Permit and authorisation for Chemical Weapons Convention scheduled chemicals,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-RADIOACTIVE-NUCLEAR,B,"Strategic trade, sanctions and arms",Atomic Energy approval for radioactive or nuclear material and irradiating apparatus,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-KIMBERLEY-DIAMONDS,B,"Strategic trade, sanctions and arms",Kimberley Process Certificate for rough diamonds,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MPOB-PALM-OIL,B,Commodity board licences,"MPOB licence, export licence and contract registration for oil palm products",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-LGM-RUBBER,B,Commodity board licences,Malaysian Rubber Board export licence and permit for rubber and rubber gloves,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MTIB-TIMBER,B,Commodity board licences,Timber exporter registration and export licence,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-LKM-COCOA,B,Commodity board licences,Malaysian Cocoa Board licence and grading for cocoa,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MPB-PEPPER,B,Commodity board licences,Malaysian Pepper Board exporter licence and grading,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-LPNM-PINEAPPLE,B,Commodity board licences,Malaysian Pineapple Industry Board registration and export licence,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-LKTN-TOBACCO-KENAF,B,Commodity board licences,National Kenaf and Tobacco Board licence,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-PADI-RICE,B,Commodity board licences,"Export permit for rice, padi and rice products",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-CONTROLLED-SUPPLIES,B,Commodity board licences,KPDN export licence or letter of approval for controlled goods,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MAQIS-PLANT-ANIMAL,B,"Agriculture, food and wildlife","MAQIS permit, inspection or certificate for plant, animal or related products",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-DVS-ANIMAL-PRODUCTS,B,"Agriculture, food and wildlife",MAQIS export permit and veterinary health certificate,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-FISHERIES,B,"Agriculture, food and wildlife",Export permit and health certificate for fish and fishery products,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-FAMA-FRESH-PRODUCE,B,"Agriculture, food and wildlife",FAMA certificate of conformity for fresh produce,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-CITES-WILDLIFE,B,"Agriculture, food and wildlife",CITES export permit or wildlife export licence,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-FOOD-HEALTH-CERTIFICATE,B,"Agriculture, food and wildlife",Health certificate or certificate of free sale for food,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-HALAL-CLAIM,B,"Agriculture, food and wildlife",Halal certification behind any halal description,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-NPRA-PHARMA-COSMETICS,B,Health and chemicals,"NPRA registration, notification and export certificates for medicines and cosmetics",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-POISONS-DRUGS-PRECURSORS,B,Health and chemicals,"Export authorisation or licence for psychotropic substances, dangerous drugs, precursors and mercury",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MEDICAL-DEVICE,B,Health and chemicals,Medical Device Authority establishment licence and registration or export-only exemption,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-PESTICIDES,B,Health and chemicals,Pesticides Board letter of approval for listed pesticides,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-CHEMICALS-SCREENING,B,Health and chemicals,Chemical products identified and screened against the chemical control lists,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-SCHEDULED-WASTE,B,Environment and waste,Department of Environment approval to export scheduled waste or used electrical equipment,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MITI-SCRAP,B,Environment and waste,MITI export licence for metal scrap and recovered paper,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-ODS-HFC,B,Environment and waste,Department of Environment export licence for HCFCs and HFCs,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-MINERALS-SAND,B,Minerals,"Export licence for minerals, ores, coal, rare earths and sand",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-HERITAGE-ANTIQUITIES,B,Heritage and biological material,Licence to export a heritage item or antiquity,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-BIOLOGICAL-MATERIALS,B,Heritage and biological material,"Permit or notification for pathogens, human tissue, living modified organisms or biological resources",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-EXCISE-GOODS,B,"Duties, payment and tax","Excise control on exported alcohol, tobacco products and vape liquids",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-DANGEROUS-GOODS-TRANSPORT,B,Transport and packaging,"Dangerous goods classified, packed and declared to the carrier",-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-WOOD-PACKAGING-ISPM15,B,Transport and packaging,Solid-wood packaging treated and marked to ISPM 15,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-PREFERENTIAL-ORIGIN,B,Origin,Proof of origin for a preferential tariff claim under a trade agreement,-,,,,,,,,,,,,,,,,,,,,,,,,,
+MY-NON-PREFERENTIAL-ORIGIN,B,Origin,Non-preferential certificate of origin,-,,,,,,,,,,,,,,,,,,,,,,,,,
+DEST-EU-EUDR,B,Destination requirements,EU Deforestation Regulation data for the EU operator,-,,,,,,,,,,,,,,,,,,,,,,,,,
+DEST-EU-CBAM,B,Destination requirements,EU CBAM embedded-emissions data for the declarant,-,,,,,,,,,,,,,,,,,,,,,,,,,
+DEST-US-FDA-FOOD,B,Destination requirements,US FDA food facility registration and Prior Notice,-,,,,,,,,,,,,,,,,,,,,,,,,,
+DEST-CN-GACC-FOOD,B,Destination requirements,GACC registration of the food manufacturer for China,-,,,,,,,,,,,,,,,,,,,,,,,,,
+OTHER-1,C,,Any other requirement you would expect (write its name in the cell),-,,,,,,,,,,,,,,,,,,,,,,,,,
+OTHER-2,C,,"A second other requirement, if any",-,,,,,,,,,,,,,,,,,,,,,,,,,
+COMMENT,C,,Comment on this shipment (optional),-,,,,,,,,,,,,,,,,,,,,,,,,,

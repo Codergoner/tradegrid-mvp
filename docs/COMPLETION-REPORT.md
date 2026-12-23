@@ -20,6 +20,8 @@ Tests: 90 pass (10 new in `tests/operations.test.js`). Still not done: email del
 
 ## 0. Release 3.0.0 (ruleset MY-EXPORT-2026.12.1, 2026-12-23)
 
+> Ruleset `MY-EXPORT-2026.12.2` (same date) corrects one citation: the destination import rule showed the Singapore Customs import-permit page as its legal basis for every destination. It is now shown only for Singapore; other destinations say that no official source has been reviewed. No requirement changed whether it applies. Shipments evaluated under the earlier version are flagged as out of date and offer "Re-evaluate now"; approval stays blocked until that is done.
+
 This release widens the regulatory content from ten rules to the Malaysian export regime as a whole. Sections 1 to 7 below describe the 2.0.0 platform, which is unchanged apart from the points listed here.
 
 **Added**
