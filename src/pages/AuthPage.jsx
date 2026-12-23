@@ -44,6 +44,7 @@ export default function AuthPage({ mode }) {
     <main className="auth-main">
       <form className="auth-card" onSubmit={submit} noValidate>
         <h2>{mode === 'login' ? 'Sign in' : mode === 'register' ? 'Create your account' : 'Set a new password'}</h2>
+        {deployment?.storage?.ephemeral && <Notice tone="warning" title="Demonstration server">Everything stored here, including accounts, is erased whenever this server restarts. Do not enter real company records.</Notice>}
         {error && <Notice tone="danger" onClose={() => setError(null)}>{error.message}</Notice>}
         {done && <Notice tone="success">{done} <a href="#/login">Sign in</a></Notice>}
         {mode === 'register' && <Field label="Your name" required>{props => <input {...props} value={form.name} onChange={e => update('name', e.target.value)} autoComplete="name" maxLength={200}/>}</Field>}

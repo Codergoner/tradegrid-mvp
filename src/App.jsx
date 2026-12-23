@@ -123,6 +123,7 @@ function Shell({ route, notices, dismiss }) {
       </header>
       <main className="content" id="main">
         <div className="notice-stack" aria-live="polite">{notices.map(n => <Notice key={n.id} tone={n.tone} onClose={() => dismiss(n.id)}>{n.text}</Notice>)}</div>
+        {deployment?.storage?.ephemeral && <Notice tone="warning" title="Demonstration server">Everything stored here is erased whenever this server restarts. Do not rely on it for real shipments.</Notice>}
         <PageErrorBoundary key={route.path}>{page}</PageErrorBoundary>
       </main>
     </div>

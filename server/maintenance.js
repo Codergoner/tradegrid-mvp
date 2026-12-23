@@ -2,6 +2,7 @@
 // account recovery. Used by the HTTP app (app.js), the entry point (index.js) and the operator CLI (admin.js).
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { now, parseJson } from './db/index.js'
 import { newId, randomToken, sha256 } from './http.js'
 import { recordAudit } from './audit.js'
@@ -19,9 +20,30 @@ export function deploymentConfig(env = process.env) {
   const supportEmail = text(env.TRADEGRID_SUPPORT_EMAIL, 200)
   return {
     registration: env.TRADEGRID_REGISTRATION === 'invite' ? 'invite' : 'open',
+    // True when the host wipes local files on every restart or deploy (a Render service with no disk configured), so users must be told.
+    ephemeralStorage: env.TRADEGRID_EPHEMERAL === '1' || (env.TRADEGRID_EPHEMERAL !== '0' && env.RENDER === 'true' && !env.TRADEGRID_DB_PATH),
     operatorName: text(env.TRADEGRID_OPERATOR_NAME, 120),
     supportEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail) ? supportEmail : ''
   }
+}
+
+/**
+ * The secret that signs short-lived download links. Order: the TRADEGRID_LINK_SECRET setting; a secret file kept
+ * beside the database (created on first start, so it lasts as long as the data does); a fresh random value when
+ * nothing can be written. Links live five minutes, so losing the secret on a restart only expires open links.
+ */
+export function resolveLinkSecret(env = process.env, dbPath = '') {
+  if (env.TRADEGRID_LINK_SECRET) return { secret: env.TRADEGRID_LINK_SECRET, source: 'environment' }
+  const generated = crypto.randomBytes(32).toString('hex')
+  if (!dbPath || dbPath === ':memory:') return { secret: generated, source: 'temporary' }
+  const file = path.join(path.dirname(path.resolve(dbPath)), '.link-secret')
+  try {
+    const existing = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : ''
+    if (existing.length >= 32) return { secret: existing, source: 'file', file }
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, generated + '\n', { mode: 0o600 })
+    return { secret: generated, source: 'file', file }
+  } catch { return { secret: generated, source: 'temporary' } }
 }
 
 /** True when a visitor without an invite code may create a new organisation. */

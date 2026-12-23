@@ -29,6 +29,8 @@ export function createApp(options = {}) {
   const fontBytes = options.fontBytes || new Uint8Array(fs.readFileSync(path.join(__dirname, '../assets/fonts/NotoSans-Regular.ttf')))
   const secureCookies = options.secureCookies ?? (process.env.TRADEGRID_SECURE_COOKIES === '1' || process.env.NODE_ENV === 'production')
   const allowedOrigins = (options.allowedOrigins || process.env.TRADEGRID_ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)
+  // On Render the public address is known; accept it as this app's own origin even if the proxy rewrites the Host header.
+  if (/^https:\/\/[a-z0-9.-]+$/i.test(process.env.RENDER_EXTERNAL_URL || '')) allowedOrigins.push(process.env.RENDER_EXTERNAL_URL)
   const deployment = { ...deploymentConfig(process.env), ...(options.deployment || {}) }
   shipments.ensureRulesetRegistered(db)
 
@@ -82,6 +84,7 @@ export function createApp(options = {}) {
   api.get('/config', (_req, res) => res.json({
     operator: { name: deployment.operatorName, supportEmail: deployment.supportEmail },
     registration: { mode: deployment.registration, canCreateOrganisation: canCreateOrganisation(db, deployment.registration) },
+    storage: { ephemeral: Boolean(deployment.ephemeralStorage) },
     billing: { connected: billingConfig(process.env).connected }
   }))
 

@@ -7,11 +7,12 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { startServer, registerOrg, inviteAndJoin, completeShipment } from './helpers.js'
 import { openDatabase } from '../server/db/index.js'
-import { deploymentConfig, assertSeedAllowed, purgeExpired, backup, issueOperatorReset } from '../server/maintenance.js'
+import { deploymentConfig, assertSeedAllowed, purgeExpired, backup, issueOperatorReset, resolveLinkSecret } from '../server/maintenance.js'
+import { spawn } from 'node:child_process'
 import { runAdmin } from '../server/admin.js'
 
 test('deployment settings default to an open shared service and ignore unsafe values', () => {
-  assert.deepEqual(deploymentConfig({}), { registration: 'open', operatorName: '', supportEmail: '' })
+  assert.deepEqual(deploymentConfig({}), { registration: 'open', ephemeralStorage: false, operatorName: '', supportEmail: '' })
   const config = deploymentConfig({ TRADEGRID_REGISTRATION: 'invite', TRADEGRID_OPERATOR_NAME: ' Contoh <b>Exports</b> ', TRADEGRID_SUPPORT_EMAIL: 'not-an-email' })
   assert.equal(config.registration, 'invite')
   assert.equal(config.operatorName, 'Contoh bExports/b')
@@ -24,7 +25,7 @@ test('the public config endpoint describes the deployment without secrets', asyn
   try {
     const res = await server.client().get('/api/config')
     assert.equal(res.status, 200)
-    assert.deepEqual(res.data, { operator: { name: 'Contoh Operator (fictional)', supportEmail: 'help@example.com' }, registration: { mode: 'open', canCreateOrganisation: true }, billing: { connected: false } })
+    assert.deepEqual(res.data, { operator: { name: 'Contoh Operator (fictional)', supportEmail: 'help@example.com' }, registration: { mode: 'open', canCreateOrganisation: true }, storage: { ephemeral: false }, billing: { connected: false } })
   } finally { await server.close() }
 })
 
@@ -178,3 +179,53 @@ test('the dashboard tells a new company what is still missing from its profile',
     assert.deepEqual((await admin.get('/api/dashboard')).data.setup.profileMissing, [])
   } finally { await server.close() }
 })
+
+test('a host that erases local files is flagged, unless a data path is configured', () => {
+  assert.equal(deploymentConfig({ RENDER: 'true' }).ephemeralStorage, true)
+  assert.equal(deploymentConfig({ RENDER: 'true', TRADEGRID_DB_PATH: '/var/data/tradegrid.sqlite' }).ephemeralStorage, false)
+  assert.equal(deploymentConfig({ RENDER: 'true', TRADEGRID_EPHEMERAL: '0' }).ephemeralStorage, false)
+  assert.equal(deploymentConfig({ TRADEGRID_EPHEMERAL: '1' }).ephemeralStorage, true)
+})
+
+test('the link secret comes from the setting, else from a file beside the database that survives restarts', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tradegrid-secret-'))
+  try {
+    const dbPath = path.join(dir, 'data', 'tradegrid.sqlite')
+    assert.deepEqual(resolveLinkSecret({ TRADEGRID_LINK_SECRET: 'from-the-environment' }, dbPath), { secret: 'from-the-environment', source: 'environment' })
+    assert.equal(fs.existsSync(path.join(dir, 'data', '.link-secret')), false, 'no file is written when the setting exists')
+    const first = resolveLinkSecret({}, dbPath)
+    assert.equal(first.source, 'file'); assert.match(first.secret, /^[0-9a-f]{64}$/)
+    assert.equal(fs.statSync(first.file).mode & 0o077, 0, 'the secret file is readable by its owner only')
+    assert.equal(resolveLinkSecret({}, dbPath).secret, first.secret, 'the same secret is used after a restart')
+    const memory = resolveLinkSecret({}, ':memory:')
+    assert.equal(memory.source, 'temporary'); assert.notEqual(memory.secret, first.secret)
+  } finally { fs.rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('the server starts the way a host like Render starts it: production, a PORT, and no other settings', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tradegrid-start-'))
+  const port = 20000 + Math.floor(Math.random() * 20000)
+  // Only PATH and the variables Render itself provides; the working directory is empty, as on a fresh deploy.
+  const child = spawn(process.execPath, [path.resolve('server/index.js')], { cwd: dir, env: { PATH: process.env.PATH, NODE_ENV: 'production', PORT: String(port), RENDER: 'true', RENDER_EXTERNAL_URL: 'https://tradegrid-example.onrender.com' }, stdio: ['ignore', 'pipe', 'pipe'] })
+  let output = ''
+  child.stdout.on('data', chunk => { output += chunk }); child.stderr.on('data', chunk => { output += chunk })
+  const exited = new Promise(resolve => child.on('exit', code => resolve(code)))
+  try {
+    let health = null
+    for (let attempt = 0; attempt < 50 && !health; attempt++) {
+      if (child.exitCode !== null) break
+      try { const res = await fetch(`http://127.0.0.1:${port}/api/health`); if (res.ok) health = await res.json() } catch { await new Promise(resolve => setTimeout(resolve, 100)) }
+    }
+    assert.ok(health?.ok, `server did not start. Output:\n${output}`)
+    const config = await (await fetch(`http://127.0.0.1:${port}/api/config`)).json()
+    assert.equal(config.storage.ephemeral, true, 'users are warned that this host erases data')
+    assert.match(output, /erases local files/)
+    assert.ok(fs.existsSync(path.join(dir, 'data', '.link-secret')))
+    // The public address is accepted as the app's own origin even when the Host header differs (behind the host's proxy).
+    const sameSite = await fetch(`http://127.0.0.1:${port}/api/auth/logout`, { method: 'POST', headers: { 'X-Requested-With': 'TradeGrid', Origin: 'https://tradegrid-example.onrender.com' } })
+    assert.equal(sameSite.status, 204)
+    const foreign = await fetch(`http://127.0.0.1:${port}/api/auth/logout`, { method: 'POST', headers: { 'X-Requested-With': 'TradeGrid', Origin: 'https://evil.example' } })
+    assert.equal(foreign.status, 403)
+  } finally { child.kill('SIGTERM'); await exited; fs.rmSync(dir, { recursive: true, force: true }) }
+})
+

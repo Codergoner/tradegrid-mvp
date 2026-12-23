@@ -1,17 +1,16 @@
 // Entry point: loads .env (if present), validates configuration, starts the HTTP server.
 import fs from 'node:fs'
 import path from 'node:path'
-import crypto from 'node:crypto'
 import { createApp } from './app.js'
-import { purgeExpired, deploymentConfig } from './maintenance.js'
+import { purgeExpired, deploymentConfig, resolveLinkSecret } from './maintenance.js'
 
 loadDotEnv(path.join(process.cwd(), '.env'))
 
-if (!process.env.TRADEGRID_LINK_SECRET) {
-  if (process.env.NODE_ENV === 'production') { console.error('TRADEGRID_LINK_SECRET is required in production. See .env.example.'); process.exit(1) }
-  process.env.TRADEGRID_LINK_SECRET = crypto.randomBytes(32).toString('hex')
-  console.warn('TRADEGRID_LINK_SECRET not set: using a temporary secret. Download links will stop working after a restart. Set it in .env for anything beyond local development.')
-}
+// The link secret comes from the environment, or from a file beside the database that is created on first start.
+// A host that sets NODE_ENV=production but no secret (Render, for example) must still be able to start.
+const linkSecret = resolveLinkSecret(process.env, process.env.TRADEGRID_DB_PATH || path.join(process.cwd(), 'data', 'tradegrid.sqlite'))
+process.env.TRADEGRID_LINK_SECRET = linkSecret.secret
+if (linkSecret.source === 'temporary') console.warn('TRADEGRID_LINK_SECRET not set and no secret file could be written: using a temporary secret. Open download links stop working after a restart.')
 
 const app = createApp()
 const port = Number(process.env.PORT) || 3001
@@ -21,6 +20,7 @@ const server = app.listen(port, host, () => console.log(`TradeGrid API listening
 const housekeeping = () => { try { purgeExpired(app.db) } catch (error) { console.error('Housekeeping failed:', error.message) } }
 housekeeping()
 setInterval(housekeeping, 6 * 60 * 60 * 1000).unref()
+if (deploymentConfig().ephemeralStorage) console.warn('WARNING: this host erases local files on every restart or deploy and no persistent data path is configured. Accounts, shipments and documents will be lost. Use it for demonstration only, or attach a disk and set TRADEGRID_DB_PATH and TRADEGRID_STORAGE_DIR to it.')
 if (process.env.NODE_ENV === 'production') {
   const deployment = deploymentConfig()
   console.log(`Registration: ${deployment.registration === 'invite' ? 'invite only after the first organisation' : 'open (anyone who can reach this server can create an organisation; set TRADEGRID_REGISTRATION=invite for a single company)'}.`)

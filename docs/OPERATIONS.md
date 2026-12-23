@@ -6,11 +6,12 @@ Copy `.env.example` to `.env` (the server loads it at startup; variables already
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `TRADEGRID_LINK_SECRET` | **Yes in production** | HMAC secret for short-lived download links. Missing in development → a temporary secret is generated and links stop working after a restart. |
+| `TRADEGRID_LINK_SECRET` | Recommended | HMAC secret for short-lived (five-minute) download links. If it is not set, the server creates one on first start and keeps it in `.link-secret` beside the database, so it lasts as long as the data does. |
 | `TRADEGRID_DB_PATH` | No (default `./data/tradegrid.sqlite`) | SQLite database file. WAL mode; `-wal`/`-shm` side files appear next to it. |
 | `TRADEGRID_STORAGE_DIR` | No (default `./data/storage`) | Private storage for attachments and generated PDFs. Must not be served by a web server. |
 | `PORT`, `HOST` | No | Listen address (default `3001`, `0.0.0.0`). |
-| `NODE_ENV=production` | Recommended | Requires the link secret; marks session cookies `Secure` (HTTPS only). |
+| `NODE_ENV=production` | Recommended | Marks session cookies `Secure` (HTTPS only) and sends `Strict-Transport-Security`. |
+| `TRADEGRID_EPHEMERAL` | No | `1` shows users a warning that the server erases its data on restart; `0` hides it. Detected automatically on Render when `TRADEGRID_DB_PATH` is not set. |
 | `TRADEGRID_SECURE_COOKIES=1` | When behind TLS | Forces `Secure` cookies without `NODE_ENV=production`. |
 | `TRADEGRID_TRUST_PROXY=1` | When behind a reverse proxy | Trust `X-Forwarded-For` so rate limiting sees client IPs. |
 | `TRADEGRID_ALLOWED_ORIGINS` | No | Extra origins permitted for state-changing requests (normally same-origin only). |
@@ -49,6 +50,12 @@ docker compose exec tradegrid node server/admin.js accounts
 ```
 
 The container listens on `127.0.0.1:3001` and marks cookies `Secure`, so it must sit behind an HTTPS reverse proxy before anyone can sign in from another machine. A minimal Caddy site block is `tradegrid.example.com { reverse_proxy 127.0.0.1:3001 }`. These files were written for this release and have not been built on a Docker host yet: build once and sign in before giving the address to users.
+
+### Deployment on Render
+
+A Render web service connected to the GitHub repository deploys on every push to `main`. Settings: build command `npm install && npm run build`, start command `npm start` (or `node server/index.js`). Nothing else is needed for the service to start: Render supplies `PORT` and `NODE_ENV=production`, the Node version comes from `.node-version`, and the link secret is created on first start.
+
+**Data does not survive on a service without a disk.** Render erases local files on every deploy and restart, and a free service also restarts after 15 minutes without traffic. TradeGrid keeps its database and files on local disk, so on such a service every account, shipment and document disappears each time. The app detects this, logs a warning and shows users a "Demonstration server" notice. For real use, move the service to a paid instance, attach a persistent disk (for example mounted at `/var/data`), and set `TRADEGRID_DB_PATH=/var/data/tradegrid.sqlite` and `TRADEGRID_STORAGE_DIR=/var/data/storage`; the notice then goes away. Also set `TRADEGRID_REGISTRATION`, `TRADEGRID_OPERATOR_NAME`, `TRADEGRID_SUPPORT_EMAIL` and `TRADEGRID_TRUST_PROXY=1` in the service's Environment page.
 
 ## Operator commands
 
@@ -113,7 +120,7 @@ This is a defined path, not an implemented one; see the completion report.
 
 ## Operational checklist before a pilot
 
-- [ ] `.env` with production secret, `NODE_ENV=production`, data directory on persistent storage
+- [ ] `NODE_ENV=production` and the data directory on persistent storage: the sign-in page must **not** show the "Demonstration server" notice
 - [ ] TLS in front, `Secure` cookies confirmed in the browser
 - [ ] Backup job scheduled and restore rehearsed
 - [ ] First administrator registered and Company settings completed; seed accounts **not** present (`npm run admin -- accounts` lists no `@example.com` address)

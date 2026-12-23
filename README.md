@@ -54,7 +54,7 @@ npm run import:legacy -- --file server/data/shipments.json --user ops@example.co
 
 The seed data is for demonstrations. For real use, start from an empty database:
 
-1. **Host it.** Any machine with Node.js 22.13+ and a persistent disk, behind HTTPS. `docker compose up -d --build` builds and runs it with its data in a volume; [docs/OPERATIONS.md](docs/OPERATIONS.md) has the systemd and reverse-proxy steps.
+1. **Host it.** Any machine with Node.js 22.13+ and a persistent disk, behind HTTPS. A free Render service runs it but erases all data on every restart, so that is for demonstration only (the app says so on screen). `docker compose up -d --build` builds and runs it with its data in a volume; [docs/OPERATIONS.md](docs/OPERATIONS.md) has the systemd and reverse-proxy steps.
 2. **Configure it** in `.env`: a long random `TRADEGRID_LINK_SECRET`, `NODE_ENV=production`, `TRADEGRID_REGISTRATION=invite` if the server is for one company, and `TRADEGRID_OPERATOR_NAME` / `TRADEGRID_SUPPORT_EMAIL` so users know who to ask.
 3. **Create the company.** Open the site, choose *Create an account*, and register: the first person becomes the administrator. Fill in **Company settings** once, then invite colleagues from **Team & access** as operations, reviewer or read-only users.
 4. **Keep it safe.** Schedule `npm run backup -- --out /backups` daily and copy the result off the server. `npm run admin -- reset-password --email …` recovers a locked-out administrator; `npm run admin -- accounts` lists who has access.
