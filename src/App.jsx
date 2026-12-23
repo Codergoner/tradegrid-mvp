@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { Component, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { LayoutDashboard, Package, PackagePlus, Building2, Users, BookOpenCheck, Stamp, CreditCard, Sparkles, Menu, X, LogOut, CircleHelp, ChevronRight } from 'lucide-react'
 import { api } from './api.js'
 import { Button, Notice, LoadingState } from './components/ui.jsx'
@@ -123,11 +123,22 @@ function Shell({ route, notices, dismiss }) {
       </header>
       <main className="content" id="main">
         <div className="notice-stack" aria-live="polite">{notices.map(n => <Notice key={n.id} tone={n.tone} onClose={() => dismiss(n.id)}>{n.text}</Notice>)}</div>
-        {page}
+        <PageErrorBoundary key={route.path}>{page}</PageErrorBoundary>
       </main>
     </div>
     <Assistant open={assistant} close={() => setAssistant(false)} shipment={section === 'shipments' && route.parts[1] && route.parts[1] !== 'new' ? assistantShipment : null}/>
   </div>
+}
+
+/** Keeps a fault in one page from blanking the whole app: the menu stays usable and the user is told what happened. */
+class PageErrorBoundary extends Component {
+  state = { error: null }
+  static getDerivedStateFromError(error) { return { error } }
+  componentDidCatch(error, info) { console.error('Page failed to render:', error, info?.componentStack) } // eslint-disable-line no-console
+  render() {
+    if (!this.state.error) return this.props.children
+    return <Notice tone="danger" title="This page could not be displayed" actions={<><Button variant="ghost" size="small" onClick={() => window.location.reload()}>Reload</Button><Button variant="ghost" size="small" onClick={() => navigate('/dashboard')}>Go to the dashboard</Button></>}>Something in this page failed while it was being drawn. Your saved records are not affected. Technical detail: {String(this.state.error?.message || this.state.error)}</Notice>
+  }
 }
 
 export function Brand() { return <div className="brand"><div className="brand-mark" aria-hidden="true"><span/><span/><span/><span/></div><strong>TradeGrid</strong></div> }

@@ -11,6 +11,16 @@ export const countryProfiles = {
   Philippines: { authority: 'Bureau of Customs', filing: 'E2M Goods Declaration', importerId: 'Importer TIN / BOC accreditation reference', responsibility: 'An appropriately accredited importer or its customs broker electronically lodges the Goods Declaration and files the required supporting documents.', url: 'https://customs.gov.ph/guidelines-on-importation/', portal: 'https://customs.gov.ph/guidelines-on-importation/', checks: 'Check product permits and clearances in the Philippine National Trade Repository and confirm importer accreditation.', checkUrl: 'https://pntr.gov.ph/' },
 }
 
+/**
+ * Handoff profile for a destination. Only the five countries above have a reviewed profile; any other
+ * destination gets a generic one (marked `generic`, no links) so the worksheet still opens for it.
+ */
+export const profileFor = country => countryProfiles[country] || {
+  generic: true, authority: `Customs authority of ${country || 'the destination'}`, filing: 'Import declaration', importerId: 'Importer registration / tax ID',
+  responsibility: `The importer in ${country || 'the destination country'}, or its appointed customs agent, lodges the import declaration. TradeGrid has no reviewed customs profile for this destination, so confirm the filing route with them.`,
+  checks: 'Ask the importer which permits, licences and product registrations apply to these goods before shipping.', url: '', portal: '', checkUrl: ''
+}
+
 export function newCustomsDraft(shipment) {
   return {
     reference: shipment?.id || '', invoiceNumber: shipment?.invoiceNumber || '', invoiceDate: '',

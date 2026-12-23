@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { countryProfiles, newCustomsDraft, validateCustomsDraft, customsTotals, customsPackHtml } from '../shared/customs.js'
+import { countryProfiles, profileFor, newCustomsDraft, validateCustomsDraft, customsTotals, customsPackHtml } from '../shared/customs.js'
 import { billingConfig, safeStripeUrl } from '../shared/billing.js'
 
 function completeDraft() {
@@ -64,4 +64,20 @@ test('missing payment settings fail closed and test mode rejects live links',()=
 test('live mode requires an explicit setting and matching Stripe portal',()=>{
   const config=billingConfig({TRADEGRID_BILLING_MODE:'live',STRIPE_PROFESSIONAL_PAYMENT_LINK:'https://buy.stripe.com/abc123',STRIPE_CUSTOMER_PORTAL_LINK:'https://billing.stripe.com/p/login/test_abc123'})
   assert.equal(config.plans[1].available,true);assert.equal(config.portal,null)
+})
+
+test('the worksheet opens for a destination without a reviewed profile instead of failing', () => {
+  // Every field the worksheet screen reads from a profile must exist for any country, including none at all.
+  const fields = Object.keys(countryProfiles.Singapore)
+  for (const country of ['Bangladesh', 'Netherlands', 'United States', 'Atlantis', '', undefined]) {
+    const profile = profileFor(country)
+    assert.equal(profile.generic, true)
+    for (const field of fields) assert.equal(typeof profile[field], 'string', `${field} for ${country}`)
+    assert.equal(profile.url + profile.portal + profile.checkUrl, '', 'no links are invented for an unreviewed destination')
+  }
+  assert.equal(profileFor('Thailand'), countryProfiles.Thailand)
+  const draft = newCustomsDraft({ id: 'TG-2026-0005', shipment: { destinationCountry: 'Bangladesh', originCountry: 'Malaysia' }, products: [{ name: 'Batik cotton fabric' }] })
+  assert.equal(draft.shipment.destinationCountry, 'Bangladesh')
+  assert.ok(validateCustomsDraft(draft).some(issue => issue.label === 'Supported destination country'), 'the worksheet still says the destination is not one it covers')
+  assert.match(customsPackHtml(draft), /TG-2026-0005/)
 })
