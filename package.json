@@ -1,17 +1,27 @@
 {
   "name": "tradegrid",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
+  "description": "Export documentation and compliance-workflow workspace for Malaysian SMEs (pilot MVP).",
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "dev": "concurrently -n api,web -c blue,cyan \"node server/index.js\" \"vite\"",
     "server": "node server/index.js",
-    "build": "vite build --config vite.config.js && vite build --config vite.worker.config.js",
+    "start": "node server/index.js",
+    "build": "vite build --config vite.config.js",
     "preview": "vite preview",
-    "test": "node --test server/*.test.js"
+    "seed": "node server/seed.js",
+    "import:legacy": "node server/import-legacy.js",
+    "test": "node --test tests/*.test.js server/*.test.js",
+    "evaluate": "node evaluation/run.mjs --write",
+    "register": "node scripts/write-register.mjs",
+    "test:unit": "node --test tests/model.test.js tests/rules.test.js tests/pdf.test.js",
+    "test:api": "node --test tests/api.test.js tests/workflow.test.js",
+    "build:worker": "vite build --config vite.worker.config.js",
+    "preview:worker": "node scripts/preview-worker.mjs"
   },
   "dependencies": {
-    "cors": "^2.8.5",
     "express": "^5.1.0",
     "lucide-react": "^0.468.0",
     "pdfkit": "^0.16.0",
@@ -19,8 +29,9 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
+    "@openai/sites-vite-plugin": "0.2.0",
+    "@vitejs/plugin-react": "^6.0.5",
     "concurrently": "^9.1.2",
-    "vite": "^6.0.5"
+    "vite": "^8.0.14"
   }
 }

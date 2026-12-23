@@ -1,0 +1,1406 @@
+{
+  "ruleset": "MY-EXPORT-2026.12.1",
+  "reviewed": "2026-12-23",
+  "scenarios": 50,
+  "decisions": 2750,
+  "correct": 2750,
+  "accuracy": 1,
+  "scenariosFullyCorrect": 50,
+  "recallFlagged": 1,
+  "missedRequirements": 0,
+  "specificity": 1,
+  "overFlagged": 0,
+  "confusion": {
+    "applies": {
+      "applies": 578,
+      "unknown": 0,
+      "not_applicable": 0
+    },
+    "unknown": {
+      "applies": 0,
+      "unknown": 57,
+      "not_applicable": 0
+    },
+    "not_applicable": {
+      "applies": 0,
+      "unknown": 0,
+      "not_applicable": 2115
+    }
+  },
+  "perRule": {
+    "MY-COMMERCIAL-DOCUMENTS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-HS-CLASSIFICATION": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CUSTOMS-K2-DECLARATION": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-SPECIAL-PROCEDURE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-PROHIBITED-RESTRICTED-SCREENING": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-ABSOLUTE-PROHIBITION": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-EXPORT-DUTY": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CUSTOMS-RECORD-KEEPING": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-STA-STRATEGIC-ITEMS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-END-USER-SANCTIONS-SCREENING": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-ISRAEL-EXPORT-LICENCE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-ARMS-EXPLOSIVES": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CWC-CHEMICALS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-RADIOACTIVE-NUCLEAR": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-KIMBERLEY-DIAMONDS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MPOB-PALM-OIL": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-LGM-RUBBER": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MTIB-TIMBER": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-LKM-COCOA": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MPB-PEPPER": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-LPNM-PINEAPPLE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-LKTN-TOBACCO-KENAF": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-PADI-RICE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CONTROLLED-SUPPLIES": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MAQIS-PLANT-ANIMAL": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-DVS-ANIMAL-PRODUCTS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-FISHERIES": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-FAMA-FRESH-PRODUCE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CITES-WILDLIFE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-FOOD-HEALTH-CERTIFICATE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-HALAL-CLAIM": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-NPRA-PHARMA-COSMETICS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-POISONS-DRUGS-PRECURSORS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MEDICAL-DEVICE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-PESTICIDES": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-CHEMICALS-SCREENING": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-SCHEDULED-WASTE": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MITI-SCRAP": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-ODS-HFC": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-MINERALS-SAND": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-HERITAGE-ANTIQUITIES": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-BIOLOGICAL-MATERIALS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-EXCISE-GOODS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-TRANSPORT-DOCUMENT": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-DANGEROUS-GOODS-TRANSPORT": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-WOOD-PACKAGING-ISPM15": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-PREFERENTIAL-ORIGIN": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-NON-PREFERENTIAL-ORIGIN": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-BNM-EXPORT-PROCEEDS": {
+      "total": 50,
+      "correct": 50
+    },
+    "MY-LHDN-E-INVOICE": {
+      "total": 50,
+      "correct": 50
+    },
+    "DEST-IMPORT-REQUIREMENTS": {
+      "total": 50,
+      "correct": 50
+    },
+    "DEST-EU-EUDR": {
+      "total": 50,
+      "correct": 50
+    },
+    "DEST-EU-CBAM": {
+      "total": 50,
+      "correct": 50
+    },
+    "DEST-US-FDA-FOOD": {
+      "total": 50,
+      "correct": 50
+    },
+    "DEST-CN-GACC-FOOD": {
+      "total": 50,
+      "correct": 50
+    }
+  },
+  "rows": [
+    {
+      "id": "steel-parts-singapore",
+      "title": "Steel fabricated parts to Singapore, every question answered",
+      "basis": "Ordinary manufactured goods: only the requirements common to every export apply.",
+      "differs": [],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "crude-palm-oil-netherlands",
+      "title": "Crude palm oil to the Netherlands",
+      "basis": "HS 1511.10 is printed in the Second Schedule (MPOB export licence) and carries export duty; palm oil is a relevant product under the EU Deforestation Regulation; MAQIS controls agricultural produce.",
+      "differs": [
+        {
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-EXPORT-DUTY",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-EU-EUDR",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 14,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "medical-gloves-usa",
+      "title": "Nitrile examination gloves to the United States",
+      "basis": "HS 4015.12 needs the Malaysian Rubber Board glove export licence and the gloves are medical devices. They are not food, so FDA food rules do not apply.",
+      "differs": [
+        {
+          "ruleId": "MY-LGM-RUBBER",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "plywood-australia",
+      "title": "Plywood to Australia on wooden pallets",
+      "basis": "Heading 44.12 needs an MTIB export licence; solid-wood pallets fall under ISPM 15.",
+      "differs": [
+        {
+          "ruleId": "MY-MTIB-TIMBER",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "sawlogs-japan",
+      "title": "Sawlogs to Japan, species not yet checked against CITES",
+      "basis": "Heading 44.03 needs an export licence and carries 15% export duty; logs are plant material; a CITES listing depends on the species, which has not been answered.",
+      "differs": [
+        {
+          "ruleId": "MY-MTIB-TIMBER",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-EXPORT-DUTY",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-CITES-WILDLIFE",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "frozen-durian-china",
+      "title": "Frozen durian to China with a health certificate requested",
+      "basis": "HS 0811.90 above 3 kg needs a FAMA certificate of conformity and MAQIS inspection; food for China needs GACC registration; the buyer asked for a health certificate; the exporter confirmed it is not pineapple.",
+      "differs": [
+        {
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 14,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "frozen-fruit-draft",
+      "title": "Frozen fruit to China, saved as a draft with no screening answers",
+      "basis": "The HS code alone settles FAMA, MAQIS and GACC. HS 0811.90 can also be frozen pineapple, and the strategic, dangerous-goods, packaging, halal and health-certificate questions are open, so those must be unknown, never cleared.",
+      "differs": [
+        {
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-HALAL-CLAIM",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-STA-STRATEGIC-ITEMS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 6,
+      "mismatches": []
+    },
+    {
+      "id": "frozen-tuna-spain",
+      "title": "Frozen tuna to Spain",
+      "basis": "HS chapter 3 needs a MAQIS export permit; the EU requires a Ministry of Health health certificate. Fish is not an EUDR or CBAM product.",
+      "differs": [
+        {
+          "ruleId": "MY-FISHERIES",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "birds-nest-china",
+      "title": "Edible bird's nest to China",
+      "basis": "HS 0410 is an animal product: MAQIS export permit and veterinary health certificate; food for China needs GACC registration.",
+      "differs": [
+        {
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-CN-GACC-FOOD",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 14,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "rice-brunei-halal",
+      "title": "Rice to Brunei, labelled halal",
+      "basis": "HS 10.06 needs an export permit from the Director General of Padi and Rice Control and MAQIS inspection; a halal description needs a certificate.",
+      "differs": [
+        {
+          "ruleId": "MY-PADI-RICE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-HALAL-CLAIM",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "sugar-indonesia-atiga",
+      "title": "Refined sugar to Indonesia with an ATIGA claim",
+      "basis": "HS 17.01 needs a KPDN export licence; Indonesia is an ATIGA party, so the Form D claim needs proof of origin.",
+      "differs": [
+        {
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-PREFERENTIAL-ORIGIN",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "black-pepper-germany",
+      "title": "Black pepper to Germany",
+      "basis": "Pepper is licensed and graded by the Malaysian Pepper Board and is plant produce under MAQIS. Heading 09.04 is not among the spices printed for the FAMA item, and pepper is not an EUDR commodity.",
+      "differs": [
+        {
+          "ruleId": "MY-MPB-PEPPER",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "fresh-ginger-singapore",
+      "title": "Fresh ginger to Singapore",
+      "basis": "HS 0910.11 is printed for the FAMA item (spices above 3 kg) and is plant produce under MAQIS.",
+      "differs": [
+        {
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "biscuits-usa",
+      "title": "Packaged biscuits to the United States",
+      "basis": "Heading 19.05 is food: the facility must be FDA-registered and Prior Notice filed. No Malaysian licence attaches to biscuits.",
+      "differs": [
+        {
+          "ruleId": "DEST-US-FDA-FOOD",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "leather-italy",
+      "title": "Tanned bovine leather to Italy, animal-product question not answered",
+      "basis": "Heading 41.04 is printed for the MAQIS hides and skins item, but whether an export permit or only inspection applies depends on the goods, so the engine must ask. Leather of cattle is a relevant product under the EU Deforestation Regulation.",
+      "differs": [
+        {
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "DEST-EU-EUDR",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "cocoa-beans-belgium",
+      "title": "Cocoa beans to Belgium",
+      "basis": "Cocoa beans are licensed and graded by the Malaysian Cocoa Board, are plant produce, and are a relevant product under the EU Deforestation Regulation.",
+      "differs": [
+        {
+          "ruleId": "MY-LKM-COCOA",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-EU-EUDR",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "canned-pineapple-uae",
+      "title": "Canned pineapple to the United Arab Emirates, labelled halal",
+      "basis": "HS 2008.20 is printed in the Second Schedule (Pineapple Industry Board export licence); a halal description needs a certificate.",
+      "differs": [
+        {
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-HALAL-CLAIM",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "acetone-thailand",
+      "title": "Acetone in drums to Thailand",
+      "basis": "HS 2914.11 is printed in the Second Schedule as a 1988 Convention precursor (Pharmaceutical Services export licence); it is a chemical and a flammable liquid.",
+      "differs": [
+        {
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "paraquat-vietnam",
+      "title": "Paraquat herbicide to Vietnam",
+      "basis": "Paraquat dichloride is a listed pesticide (Pesticides Board letter of approval); the exporter confirmed the line is a pesticide; it is a chemical and dangerous goods.",
+      "differs": [
+        {
+          "ruleId": "MY-PESTICIDES",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "hfc-refrigerant-india",
+      "title": "HFC-134a refrigerant gas to India",
+      "basis": "HS 2903.45 is printed in the Second Schedule (Department of Environment export licence). HFCs are licensed, not prohibited.",
+      "differs": [
+        {
+          "ruleId": "MY-ODS-HFC",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "cfc-bangladesh",
+      "title": "CFC-12 refrigerant to Bangladesh",
+      "basis": "CFCs are in the First Schedule: export is absolutely prohibited. Bangladesh has no destination profile, so the import side needs manual review.",
+      "differs": [
+        {
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "e-waste-japan",
+      "title": "Electronic scrap to Japan for recovery",
+      "basis": "Heading 85.49 is electrical and electronic waste: the Director General of Environmental Quality must approve in writing first.",
+      "differs": [
+        {
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "used-laptops-nigeria",
+      "title": "Used laptops to Nigeria",
+      "basis": "Used computers are listed in the Third Schedule (DOE letter of approval), which the exporter confirmed; laptops contain lithium batteries; Nigeria has no destination profile.",
+      "differs": [
+        {
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "new-laptops-singapore",
+      "title": "New laptops to Singapore, used-equipment question not answered",
+      "basis": "Heading 84.71 is listed only for used computers, so the engine cannot tell from the code and must ask rather than clear the rule.",
+      "differs": [
+        {
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "integrated-circuits-china",
+      "title": "Integrated circuits to China, declared as possible strategic items",
+      "basis": "The exporter declared the goods may be strategic items, so a Strategic Trade Act permit or a documented determination is needed.",
+      "differs": [
+        {
+          "ruleId": "MY-STA-STRATEGIC-ITEMS",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "machine-tool-unscreened",
+      "title": "CNC machining centre to Vietnam, strategic screening not done",
+      "basis": "Machine tools are commonly strategic items; with no screening answer the status is unknown, never cleared.",
+      "differs": [
+        {
+          "ruleId": "MY-STA-STRATEGIC-ITEMS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "copper-scrap-china",
+      "title": "Copper scrap to China",
+      "basis": "HS 7404 is printed in the Second Schedule (MITI export licence) and carries 10% export duty.",
+      "differs": [
+        {
+          "ruleId": "MY-MITI-SCRAP",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-EXPORT-DUTY",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "tin-ore-china",
+      "title": "Tin ore concentrate to China",
+      "basis": "Chapter 26 ores need an export licence from the natural resources ministry.",
+      "differs": [
+        {
+          "ruleId": "MY-MINERALS-SAND",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "silica-sand-singapore",
+      "title": "Silica sand to Singapore",
+      "basis": "Natural sands (25.05) need an export licence.",
+      "differs": [
+        {
+          "ruleId": "MY-MINERALS-SAND",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "cement-bangladesh",
+      "title": "Portland cement to Bangladesh",
+      "basis": "HS 2523.29 needs a KPDN export licence. Cement is expressly excluded from the chapter 25 minerals item. CBAM applies only to the EU.",
+      "differs": [
+        {
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "steel-coil-germany",
+      "title": "Hot-rolled steel coil to Germany",
+      "basis": "Heading 72.08 is a CBAM good: the EU declarant needs embedded-emissions data. No Malaysian export licence attaches to new steel.",
+      "differs": [
+        {
+          "ruleId": "DEST-EU-CBAM",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "furniture-usa-coo",
+      "title": "Wooden furniture to the United States with a non-preferential certificate of origin",
+      "basis": "Wooden furniture (chapter 94) is exempt from the MTIB permit; the buyer asked for a non-preferential certificate of origin.",
+      "differs": [
+        {
+          "ruleId": "MY-NON-PREFERENTIAL-ORIGIN",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "furniture-netherlands",
+      "title": "Wooden furniture to the Netherlands",
+      "basis": "Wooden furniture is in Annex I of the EU Deforestation Regulation only when made of wood, so the heading is an indicator and the outcome must be unknown until confirmed.",
+      "differs": [
+        {
+          "ruleId": "DEST-EU-EUDR",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "televisions-japan-rcep",
+      "title": "New televisions to Japan with an RCEP claim",
+      "basis": "Japan is an RCEP party, so the claim needs proof of origin. The exporter confirmed the sets are not used equipment.",
+      "differs": [
+        {
+          "ruleId": "MY-PREFERENTIAL-ORIGIN",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "atiga-claim-japan",
+      "title": "ATIGA claimed for a shipment to Japan",
+      "basis": "Japan is not an ATIGA party, so the claim cannot be supported as entered: unknown, for manual review.",
+      "differs": [
+        {
+          "ruleId": "MY-PREFERENTIAL-ORIGIN",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "any-goods-israel",
+      "title": "Ordinary goods to Israel",
+      "basis": "Second Schedule item 15: all goods to Israel need a MITI export licence. No destination profile exists.",
+      "differs": [
+        {
+          "ruleId": "MY-ISRAEL-EXPORT-LICENCE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "free-zone-export",
+      "title": "Electronics exported from a free zone",
+      "basis": "Goods leaving a free zone move on the free-zone form, so the special-procedure rule applies.",
+      "differs": [
+        {
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "medicine-myanmar",
+      "title": "Paracetamol tablets to Myanmar",
+      "basis": "Heading 30.04 is a medicine: NPRA registration, including the export-only route. Myanmar has no destination profile.",
+      "differs": [
+        {
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "cosmetics-saudi-halal",
+      "title": "Skincare products to Saudi Arabia, labelled halal, product type not confirmed",
+      "basis": "Heading 33.04 is usually a cosmetic but the exporter has not confirmed it, so the NPRA rule is unknown; a halal description needs a certificate.",
+      "differs": [
+        {
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-HALAL-CLAIM",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "whisky-re-export-thailand",
+      "title": "Imported whisky re-exported to Thailand",
+      "basis": "Heading 22.08 is excisable; a re-export is a special customs procedure.",
+      "differs": [
+        {
+          "ruleId": "MY-EXCISE-GOODS",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-SPECIAL-PROCEDURE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "x-ray-indonesia",
+      "title": "Medical X-ray apparatus to Indonesia",
+      "basis": "Heading 90.22 needs the Atomic Energy Department's letter of approval; the exporter confirmed it is a medical device.",
+      "differs": [
+        {
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "firearm-parts-philippines",
+      "title": "Firearm parts to the Philippines",
+      "basis": "Heading 93.05 needs a police export licence; military items are also strategic items, which the exporter declared.",
+      "differs": [
+        {
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-STA-STRATEGIC-ITEMS",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "rough-diamonds-uae",
+      "title": "Rough diamonds to the United Arab Emirates",
+      "basis": "HS 7102.31 needs a Kimberley Process Certificate from MITI.",
+      "differs": [
+        {
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "agarwood-uae",
+      "title": "Agarwood chips to the United Arab Emirates",
+      "basis": "Aquilaria is CITES-listed, which the exporter confirmed; chapter 12 plant material falls under MAQIS.",
+      "differs": [
+        {
+          "ruleId": "MY-CITES-WILDLIFE",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 12,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "lithium-batteries-air",
+      "title": "Lithium-ion batteries by air to Hong Kong, declared as not dangerous goods",
+      "basis": "HS 8507.60 is always dangerous goods for transport. The engine must not accept the exporter's \"no\".",
+      "differs": [
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "kenaf-fibre-china",
+      "title": "Kenaf fibre to China",
+      "basis": "Kenaf needs a National Kenaf and Tobacco Board licence to export; heading 53.03 also covers jute, so the exporter's confirmation decides.",
+      "differs": [
+        {
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 11,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "live-cattle-brunei",
+      "title": "Live cattle to Brunei",
+      "basis": "Heading 01.02 needs a MAQIS export permit and veterinary certification, and carries 5% export duty.",
+      "differs": [
+        {
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "applies"
+        },
+        {
+          "ruleId": "MY-EXPORT-DUTY",
+          "outcome": "applies"
+        }
+      ],
+      "rules": 55,
+      "applies": 13,
+      "unknown": 0,
+      "mismatches": []
+    },
+    {
+      "id": "general-goods-iran",
+      "title": "Ordinary goods to Iran",
+      "basis": "No goods licence attaches, but Iran has no destination profile and needs heightened end-user screening (which applies to every export anyway).",
+      "differs": [
+        {
+          "ruleId": "DEST-IMPORT-REQUIREMENTS",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 9,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "rubber-declared-not-rubber",
+      "title": "Technically specified rubber to China, declared by the exporter as not rubber",
+      "basis": "Heading 40.01 is specific to natural rubber. An exporter's \"no\" that contradicts it must go to a reviewer, not clear the rule.",
+      "differs": [
+        {
+          "ruleId": "MY-LGM-RUBBER",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 1,
+      "mismatches": []
+    },
+    {
+      "id": "no-hs-code-draft",
+      "title": "Draft with no HS code and no screening answers",
+      "basis": "Nothing can be inferred without a tariff code. Every regime identified by code must be unknown; none may be cleared.",
+      "differs": [
+        {
+          "ruleId": "MY-ARMS-EXPLOSIVES",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-CWC-CHEMICALS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-RADIOACTIVE-NUCLEAR",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-KIMBERLEY-DIAMONDS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MPOB-PALM-OIL",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-LGM-RUBBER",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MTIB-TIMBER",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-LKM-COCOA",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MPB-PEPPER",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-LPNM-PINEAPPLE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-LKTN-TOBACCO-KENAF",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-PADI-RICE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-CONTROLLED-SUPPLIES",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-DVS-ANIMAL-PRODUCTS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-FISHERIES",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-FAMA-FRESH-PRODUCE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-CITES-WILDLIFE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-NPRA-PHARMA-COSMETICS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-POISONS-DRUGS-PRECURSORS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MEDICAL-DEVICE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-PESTICIDES",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-SCHEDULED-WASTE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MITI-SCRAP",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-ODS-HFC",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MINERALS-SAND",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-HERITAGE-ANTIQUITIES",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-BIOLOGICAL-MATERIALS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-EXCISE-GOODS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-EXPORT-DUTY",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-ABSOLUTE-PROHIBITION",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-CHEMICALS-SCREENING",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-MAQIS-PLANT-ANIMAL",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-STA-STRATEGIC-ITEMS",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-DANGEROUS-GOODS-TRANSPORT",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-WOOD-PACKAGING-ISPM15",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-FOOD-HEALTH-CERTIFICATE",
+          "outcome": "unknown"
+        },
+        {
+          "ruleId": "MY-HALAL-CLAIM",
+          "outcome": "unknown"
+        }
+      ],
+      "rules": 55,
+      "applies": 10,
+      "unknown": 37,
+      "mismatches": []
+    }
+  ],
+  "benchmark": {
+    "iterations": 2000,
+    "meanMs": 0.04150654199999981,
+    "p50Ms": 0.038250000000005,
+    "p95Ms": 0.06662500000000193,
+    "p99Ms": 0.09587499999997817,
+    "maxMs": 0.4302500000000009
+  },
+  "coverage": {
+    "rules": 55,
+    "gatedRules": 52,
+    "advisoryRules": 3,
+    "sources": 62,
+    "sourcesCitedByRules": 61,
+    "agencies": 53,
+    "sourcesByVerification": {
+      "official": 56,
+      "secondary": 6,
+      "unverified": 0
+    },
+    "goodsControls": 28,
+    "hsIndicators": 375,
+    "agreementsInForce": 19,
+    "destinationProfiles": 47,
+    "rulesByCategory": {
+      "customs": 7,
+      "fiscal": 4,
+      "strategic": 7,
+      "commodity": 9,
+      "agriculture": 7,
+      "health": 5,
+      "environment": 3,
+      "resources": 1,
+      "culture": 2,
+      "transport": 3,
+      "origin": 2,
+      "destination": 5
+    }
+  }
+}
