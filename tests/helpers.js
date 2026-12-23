@@ -10,11 +10,11 @@ import { emptyShipment } from '../shared/shipment.js'
 
 export const fontBytes = new Uint8Array(fs.readFileSync(new URL('../assets/fonts/NotoSans-Regular.ttf', import.meta.url)))
 
-export async function startServer() {
+export async function startServer(options = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tradegrid-test-'))
   const db = openDatabase(path.join(dir, 'test.sqlite'))
   const storage = createStorage({ dir: path.join(dir, 'storage'), secret: 'test-secret-not-for-production' })
-  const app = createApp({ db, storage, fontBytes, serveStatic: false, secureCookies: false })
+  const app = createApp({ db, storage, fontBytes, serveStatic: false, secureCookies: false, ...options })
   const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)) })
   const base = `http://127.0.0.1:${server.address().port}`
   return {

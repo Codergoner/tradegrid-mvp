@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Package, FileWarning, ClipboardCheck, BadgeCheck, CalendarClock, Plus, ArrowRight, AlertTriangle } from 'lucide-react'
 import { api } from '../api.js'
 import { useAuth, navigate } from '../App.jsx'
-import { PageHead, Panel, Button, Badge, LoadingState, ErrorState, EmptyState, fmtDate, fmtDateTime } from '../components/ui.jsx'
+import { PageHead, Panel, Button, Badge, Notice, LoadingState, ErrorState, EmptyState, fmtDate, fmtDateTime } from '../components/ui.jsx'
 import { ShipmentTable } from './ShipmentsPage.jsx'
 
 export default function DashboardPage() {
@@ -17,6 +17,7 @@ export default function DashboardPage() {
   const today = new Intl.DateTimeFormat('en-MY', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
   return <>
     <PageHead eyebrow={today} title={`Welcome back, ${auth.user.name.split(' ')[0]}`} description="Every number below is derived from the records stored for your organisation." actions={can('shipments.write') && <Button variant="primary" icon={Plus} onClick={() => navigate('/shipments/new')}>New shipment</Button>}/>
+    {data.setup?.profileMissing?.length > 0 && <Notice tone="info" title="Finish setting up your company">{can('org.settings') ? <>Add your {data.setup.profileMissing.join(' and ')} in <a href="#/settings">Company settings</a> once, and every new shipment and document will carry them.</> : <>Your administrator has not yet added the company's {data.setup.profileMissing.join(' and ')} in Company settings, so you will need to type them on each shipment.</>}</Notice>}
     <section className="stat-grid">
       <Stat icon={Package} label="Active shipments" value={m.active} hint={`${m.total} total · ${m.archived} archived`} onClick={() => navigate('/shipments')}/>
       <Stat icon={FileWarning} label="Drafts" value={m.draft} hint={`${m.missingInformation} with information missing`} onClick={() => navigate('/shipments?status=draft')} tone={m.missingInformation ? 'warning' : ''}/>
@@ -59,7 +60,7 @@ export function describe(event) {
     'evidence.attachment_added': `attached ${m.name || 'a file'}`, 'evidence.attachment_removed': `removed attachment ${m.name || ''}`, 'evidence.attachment_downloaded': 'downloaded an attachment',
     'document.generated': `generated ${m.type} v${m.version} (draft)`, 'document.finalized': `finalised ${m.type} v${m.version}`, 'document.downloaded': `downloaded ${m.type} v${m.version}`, 'document.package_downloaded': 'downloaded the document package',
     'user.registered': 'joined the organisation', 'user.signed_in': 'signed in', 'invite.created': `invited ${m.email} as ${m.role}`, 'invite.revoked': 'revoked an invite', 'membership.updated': `changed a member to ${m.role}${m.active === false ? ' (deactivated)' : ''}`,
-    'organization.created': 'created the organisation', 'organization.profile_updated': 'updated company settings', 'user.password_changed': 'changed their password', 'user.password_reset_issued': 'issued a password reset', 'shipment.imported_from_prototype': `imported prototype shipment ${m.legacyId}`
+    'organization.created': 'created the organisation', 'organization.profile_updated': 'updated company settings', 'user.password_changed': 'changed their password', 'user.password_reset_issued': 'issued a password reset', 'user.password_reset_issued_by_operator': 'issued a password reset from the server command line', 'organization.data_exported': 'downloaded the organisation data export', 'shipment.imported_from_prototype': `imported prototype shipment ${m.legacyId}`
   }
   return map[event.action] || event.action
 }

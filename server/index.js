@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { createApp } from './app.js'
+import { purgeExpired, deploymentConfig } from './maintenance.js'
 
 loadDotEnv(path.join(process.cwd(), '.env'))
 
@@ -16,6 +17,15 @@ const app = createApp()
 const port = Number(process.env.PORT) || 3001
 const host = process.env.HOST || '0.0.0.0'
 const server = app.listen(port, host, () => console.log(`TradeGrid API listening on http://${host === '0.0.0.0' ? 'localhost' : host}:${port} (database: ${app.db.filePath}, storage: ${app.storage.dir})`))
+// Housekeeping: expired sessions, reset tokens and rate-limit rows are removed at start and every six hours.
+const housekeeping = () => { try { purgeExpired(app.db) } catch (error) { console.error('Housekeeping failed:', error.message) } }
+housekeeping()
+setInterval(housekeeping, 6 * 60 * 60 * 1000).unref()
+if (process.env.NODE_ENV === 'production') {
+  const deployment = deploymentConfig()
+  console.log(`Registration: ${deployment.registration === 'invite' ? 'invite only after the first organisation' : 'open (anyone who can reach this server can create an organisation; set TRADEGRID_REGISTRATION=invite for a single company)'}.`)
+  if (app.db.get("SELECT COUNT(*) AS n FROM users WHERE email LIKE '%@example.com'").n) console.warn('WARNING: this database contains @example.com accounts. If they came from "npm run seed" their password is public: deactivate them in Team & access or start from an empty database.')
+}
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { server.close(() => { app.close(); process.exit(0) }) })
 
 function loadDotEnv(file) {

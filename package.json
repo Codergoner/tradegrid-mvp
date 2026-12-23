@@ -1,9 +1,9 @@
 {
   "name": "tradegrid",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
-  "description": "Export documentation and compliance-workflow workspace for Malaysian SMEs (pilot MVP).",
+  "description": "Export documentation and compliance-workflow workspace for Malaysian SMEs (pilot).",
   "engines": { "node": ">=22.13" },
   "scripts": {
     "dev": "concurrently -n api,web -c blue,cyan \"node server/index.js\" \"vite\"",
@@ -13,6 +13,8 @@
     "preview": "vite preview",
     "seed": "node server/seed.js",
     "import:legacy": "node server/import-legacy.js",
+    "admin": "node server/admin.js",
+    "backup": "node server/admin.js backup",
     "test": "node --test tests/*.test.js server/*.test.js",
     "evaluate": "node evaluation/run.mjs --write",
     "register": "node scripts/write-register.mjs",

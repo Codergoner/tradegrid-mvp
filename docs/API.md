@@ -30,6 +30,7 @@ Base path: `/api`. All responses are JSON unless a file is returned. Every respo
 - `GET /reference` → countries, destination coverage, currencies, modes, incoterms (with allowed modes), categories, units, package types, zero-value reasons, roles, limits, status labels
 - `GET /regulations` → ruleset version, review date, notes, previous rulesets, destination coverage, countries, sources (each with the rules that cite it and how it was verified), rules (without evaluators), goods controls (without indicator tables), trade agreements, register statistics, Prohibition of Exports Order metadata and counts, registered ruleset versions
 - `GET /billing/config` → Stripe-hosted plan links if configured (public data only)
+- `GET /config` → public deployment settings: `{ operator: { name, supportEmail }, registration: { mode: "open" | "invite", canCreateOrganisation }, billing: { connected } }`. On an invite-only server `POST /auth/register` without an `inviteCode` returns 403 once the first organisation exists.
 
 ## Authentication
 
@@ -61,6 +62,7 @@ Or join with `"inviteCode": "<code from an administrator>"` instead of `organiza
 - `PATCH /org/members/:userId` (admin) `{ role?, active? }` — refuses to remove the last active administrator; deactivation revokes sessions
 - `POST /org/members/:userId/password-reset` (admin) → `201 { token, email, expiresAt }` (1 hour, single use)
 - `GET /org/audit?page=&pageSize=` → audit events for the organisation
+- `GET /org/export` (administrator) → one JSON file with the organisation's settings, members, shipments, product lines, evaluations, evidence records, attachment and document metadata, review decisions and audit events. No password hashes, tokens or storage paths; file content is not included. The export is audited.
 
 ## Dashboard
 

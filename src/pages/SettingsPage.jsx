@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Save, KeyRound } from 'lucide-react'
+import { Save, KeyRound, Download } from 'lucide-react'
 import { api } from '../api.js'
 import { useAuth, useNotices, useReference, useUnsavedGuard } from '../App.jsx'
 import { PageHead, Panel, Button, Field, Notice, LoadingState, ErrorState } from '../components/ui.jsx'
@@ -14,6 +14,11 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false)
   const [password, setPassword] = useState({ currentPassword: '', newPassword: '' })
   const [pwBusy, setPwBusy] = useState(false)
+  const [exporting, setExporting] = useState(false)
+  const exportData = async () => {
+    setExporting(true)
+    try { await api.download('/api/org/export', `tradegrid-export-${new Date().toISOString().slice(0, 10)}.json`); notices.success('Export downloaded.') } catch (cause) { notices.error(cause.message) } finally { setExporting(false) }
+  }
   const load = () => api.get('/api/org/profile').then(p => { const value = { organizationName: p.organization.name, exporter: p.exporter, preferences: p.preferences }; setProfile(value); setBaseline(JSON.stringify(value)) }).catch(setError)
   useEffect(() => { load() }, [])
   const dirty = profile && JSON.stringify(profile) !== baseline
@@ -52,6 +57,10 @@ export default function SettingsPage() {
       </div></fieldset>
       {editable && <footer className="form-actions"><span className="muted">{dirty ? 'Unsaved changes' : 'No unsaved changes'}</span><Button variant="primary" icon={Save} loading={saving} disabled={!dirty} onClick={save}>Save settings</Button></footer>}
     </Panel>
+    {can('org.settings') && <Panel title="Your organisation's data" subtitle="Everything stored for this organisation, as one JSON file you can keep or take elsewhere.">
+      <p className="muted">Includes company settings, members, shipments, requirement evaluations, evidence records, review decisions and the audit log. Attachments and generated PDFs are listed with their checksums; download the files themselves from each shipment. Passwords are never included. The export is recorded in the audit log.</p>
+      <Button variant="ghost" icon={Download} loading={exporting} onClick={exportData}>Download organisation data</Button>
+    </Panel>}
     <Panel title="Your account" subtitle={`${auth.user.name} · ${auth.user.email}`}>
       <form onSubmit={changePassword} className="form-grid">
         <Field label="Current password" required>{p => <input {...p} type="password" autoComplete="current-password" value={password.currentPassword} onChange={e => setPassword(c => ({ ...c, currentPassword: e.target.value }))}/>}</Field>

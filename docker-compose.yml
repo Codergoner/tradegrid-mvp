@@ -1,0 +1,22 @@
+# Runs TradeGrid for one company on one machine.
+#   1. cp .env.example .env   and set TRADEGRID_LINK_SECRET (long random string) and TRADEGRID_REGISTRATION=invite
+#   2. docker compose up -d --build
+#   3. Put an HTTPS reverse proxy in front (see docs/OPERATIONS.md); session cookies are HTTPS-only in production.
+services:
+  tradegrid:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      TRADEGRID_DB_PATH: /data/tradegrid.sqlite
+      TRADEGRID_STORAGE_DIR: /data/storage
+      TRADEGRID_TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - tradegrid-data:/data
+volumes:
+  tradegrid-data:

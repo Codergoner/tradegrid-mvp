@@ -18,6 +18,7 @@ import { CONTROLS } from '../shared/controls.js'
 import { staticLibrary, explainShipment, answerTopic } from '../shared/assistant.js'
 import { DESTINATION_COVERAGE, COUNTRIES, CURRENCIES, TRANSPORT_MODES, INCOTERMS, PRODUCT_CATEGORIES, UNITS, PACKAGE_TYPES, ZERO_VALUE_REASONS, ROLES, LIMITS, SHIPMENT_STATUS_LABELS, EVIDENCE_STATUS_LABELS, REPORTED_STATE_LABELS } from '../shared/reference.js'
 import { billingConfig } from '../shared/billing.js'
+import { deploymentConfig, canCreateOrganisation, exportOrganization } from './maintenance.js'
 import { ORIGIN_COUNTRY } from '../shared/reference.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -28,6 +29,7 @@ export function createApp(options = {}) {
   const fontBytes = options.fontBytes || new Uint8Array(fs.readFileSync(path.join(__dirname, '../assets/fonts/NotoSans-Regular.ttf')))
   const secureCookies = options.secureCookies ?? (process.env.TRADEGRID_SECURE_COOKIES === '1' || process.env.NODE_ENV === 'production')
   const allowedOrigins = (options.allowedOrigins || process.env.TRADEGRID_ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)
+  const deployment = { ...deploymentConfig(process.env), ...(options.deployment || {}) }
   shipments.ensureRulesetRegistered(db)
 
   const app = express()
@@ -35,6 +37,7 @@ export function createApp(options = {}) {
   app.set('trust proxy', options.trustProxy ?? (process.env.TRADEGRID_TRUST_PROXY === '1'))
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('X-Frame-Options', 'DENY'); res.setHeader('Referrer-Policy', 'same-origin'); res.setHeader('Cache-Control', 'no-store')
+    if (secureCookies) res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains')
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; object-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
     next()
   })
@@ -75,9 +78,18 @@ export function createApp(options = {}) {
     registered: db.all('SELECT version, reviewed_on, notes, first_seen_at FROM ruleset_versions ORDER BY first_seen_at')
   }))
   api.get('/billing/config', (_req, res) => res.json(billingConfig(process.env)))
+  // Public, secret-free description of this deployment: who runs it, whether new organisations can sign up, whether plans are on sale.
+  api.get('/config', (_req, res) => res.json({
+    operator: { name: deployment.operatorName, supportEmail: deployment.supportEmail },
+    registration: { mode: deployment.registration, canCreateOrganisation: canCreateOrganisation(db, deployment.registration) },
+    billing: { connected: billingConfig(process.env).connected }
+  }))
 
   // ---------- auth ----------
-  api.post('/auth/register', wrap((req, res) => { const { token, auth } = registerUser(db, requireObject(req.body), { ip: ip(req) }); setSession(res, token); res.status(201).json(presentAuth(auth, permissionsFor(auth.role))) }))
+  api.post('/auth/register', wrap((req, res) => {
+    const body = requireObject(req.body)
+    if (!body.inviteCode && !canCreateOrganisation(db, deployment.registration)) throw forbidden('New organisations cannot be created on this server. Ask your administrator for an invite code.')
+    const { token, auth } = registerUser(db, body, { ip: ip(req) }); setSession(res, token); res.status(201).json(presentAuth(auth, permissionsFor(auth.role))) }))
   api.post('/auth/login', wrap((req, res) => { const { token, auth } = loginUser(db, requireObject(req.body), { ip: ip(req) }); setSession(res, token); res.json(presentAuth(auth, permissionsFor(auth.role))) }))
   api.post('/auth/logout', (req, res) => { if (req.sessionToken) revokeSession(db, req.sessionToken); res.setHeader('Set-Cookie', clearSessionCookie({ secure: secureCookies })); res.status(204).end() })
   api.get('/auth/me', (req, res) => (req.auth ? res.json(presentAuth(req.auth, permissionsFor(req.auth.role))) : res.status(401).json({ error: 'Not signed in.' })))
@@ -140,13 +152,21 @@ export function createApp(options = {}) {
     res.json({ userId: member.user_id, role, active })
   }))
   api.post('/org/members/:userId/password-reset', requireAuth, requirePermission('org.members'), wrap((req, res) => res.status(201).json(issuePasswordReset(db, req.auth, req.params.userId))))
+  api.get('/org/export', requireAuth, requirePermission('org.settings'), wrap((req, res) => {
+    const data = exportOrganization(db, req.auth.organizationId)
+    recordAudit(db, { organizationId: req.auth.organizationId, actorUserId: req.auth.userId, action: 'organization.data_exported', resourceType: 'organization', resourceId: req.auth.organizationId, metadata: { shipments: data.shipments.length } })
+    res.setHeader('Content-Disposition', `attachment; filename="tradegrid-export-${new Date().toISOString().slice(0, 10)}.json"`)
+    res.json(data)
+  }))
   api.get('/org/audit', requireAuth, requirePermission('audit.read'), wrap((req, res) => { const { page, pageSize, offset } = pagination(req.query, { defaultSize: 50 }); const result = listAudit(db, { organizationId: req.auth.organizationId, limit: pageSize, offset }); res.json({ ...result, page, pageSize }) }))
 
   // ---------- dashboard ----------
   api.get('/dashboard', requireAuth, requirePermission('shipments.read'), wrap((req, res) => {
     const data = shipments.dashboard(db, req.auth)
     const activity = listAudit(db, { organizationId: req.auth.organizationId, limit: 12, offset: 0 }).items
-    res.json({ ...data, recentActivity: activity })
+    const exporter = parseJson(db.get('SELECT exporter_json FROM company_profiles WHERE organization_id = ?', req.auth.organizationId)?.exporter_json, {})
+    const profileMissing = [['registrationNumber', 'business registration number'], ['address', 'address']].filter(([key]) => !String(exporter[key] || '').trim()).map(([, label]) => label)
+    res.json({ ...data, recentActivity: activity, setup: { profileMissing } })
   }))
 
   // ---------- shipments ----------

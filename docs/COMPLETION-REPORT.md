@@ -2,6 +2,22 @@
 
 Date: 2026-10-27. Scope: the "TradeGrid — Complete Product and Development Prompt" brief, applied to the `tradegrid-site` prototype.
 
+## 0a. Release 3.1.0 (2026-12-23): running it for a real company
+
+The ruleset is unchanged. This release closes the gaps found by signing up as a new company on an empty database and asking what the person running the server would need.
+
+- **Sign-up policy.** `TRADEGRID_REGISTRATION=invite` lets the first organisation register and then accepts invited people only; the sign-in page adapts. Default remains open.
+- **No demonstration back door.** `npm run seed` refuses to run when `NODE_ENV=production`, and a production server warns at start if `@example.com` accounts exist.
+- **Account recovery.** `npm run admin -- reset-password --email …` issues a one-hour, single-use token from the server, so an organisation whose only administrator forgets the password is not locked out for good.
+- **Backups.** `npm run backup` writes a consistent database snapshot, the stored files and a manifest while the app runs; a test restores the snapshot and checks every document's checksum.
+- **Data export.** Administrators can download everything stored for their organisation as JSON (no credentials, no other organisation's rows); the export is audited.
+- **Housekeeping.** Expired sessions, reset tokens, rate-limit rows and old idempotency keys are removed at start and every six hours.
+- **HTTPS.** A `Strict-Transport-Security` header is sent whenever cookies are marked `Secure`.
+- **First-run help.** The dashboard tells a new company what is missing from its profile; the sign-in page and sidebar show the operator's name and support address when configured; the Plans page is hidden until payment links exist.
+- **Deployment files.** `Dockerfile`, `docker-compose.yml` and a public `/api/config` endpoint. The Docker files have not been built on a Docker host.
+
+Tests: 90 pass (10 new in `tests/operations.test.js`). Still not done: email delivery, self-service password reset, multi-factor sign-in, deletion of an organisation, a privacy notice, and an independent review of the rules by a customs agent.
+
 ## 0. Release 3.0.0 (ruleset MY-EXPORT-2026.12.1, 2026-12-23)
 
 This release widens the regulatory content from ten rules to the Malaysian export regime as a whole. Sections 1 to 7 below describe the 2.0.0 platform, which is unchanged apart from the points listed here.

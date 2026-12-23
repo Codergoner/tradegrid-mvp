@@ -2,7 +2,7 @@
 
 TradeGrid is an export-documentation and compliance-workflow workspace for Malaysian SME exporters. One structured shipment record powers commercial invoices, packing lists, a shipment summary, a versioned rules-based requirements checklist, evidence records, an internal review workflow and an append-only audit trail.
 
-**Status: pilot-ready MVP, not a production-certified compliance platform.** TradeGrid assists with preparation and record-keeping. It does not submit customs declarations, issue permits, certify origin, calculate duties or guarantee legal compliance. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and [docs/COMPLETION-REPORT.md](docs/COMPLETION-REPORT.md) before relying on it.
+**Status: ready for a supervised pilot with a real company, not a production-certified compliance platform.** TradeGrid assists with preparation and record-keeping. It does not submit customs declarations, issue permits, certify origin, calculate duties or guarantee legal compliance. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and [docs/COMPLETION-REPORT.md](docs/COMPLETION-REPORT.md) before relying on it.
 
 ## What it does
 
@@ -42,7 +42,7 @@ Production-style run:
 npm run build && NODE_ENV=production npm start   # serves dist/ and the API on PORT (default 3001)
 ```
 
-Tests (unit, API/security, end-to-end workflow, PDF): `npm test`. PDF text assertions are stronger when `pdftotext` is on PATH.
+Tests (unit, API/security, end-to-end workflow, operations, PDF): `npm test`. PDF text assertions are stronger when `pdftotext` is on PATH.
 
 Import prototype data (`server/data/shipments.json` or a `tradegrid-workspace-v1` backup) into an organisation:
 
@@ -50,10 +50,23 @@ Import prototype data (`server/data/shipments.json` or a `tradegrid-workspace-v1
 npm run import:legacy -- --file server/data/shipments.json --user ops@example.com
 ```
 
+## Running it for a real company
+
+The seed data is for demonstrations. For real use, start from an empty database:
+
+1. **Host it.** Any machine with Node.js 22.13+ and a persistent disk, behind HTTPS. `docker compose up -d --build` builds and runs it with its data in a volume; [docs/OPERATIONS.md](docs/OPERATIONS.md) has the systemd and reverse-proxy steps.
+2. **Configure it** in `.env`: a long random `TRADEGRID_LINK_SECRET`, `NODE_ENV=production`, `TRADEGRID_REGISTRATION=invite` if the server is for one company, and `TRADEGRID_OPERATOR_NAME` / `TRADEGRID_SUPPORT_EMAIL` so users know who to ask.
+3. **Create the company.** Open the site, choose *Create an account*, and register: the first person becomes the administrator. Fill in **Company settings** once, then invite colleagues from **Team & access** as operations, reviewer or read-only users.
+4. **Keep it safe.** Schedule `npm run backup -- --out /backups` daily and copy the result off the server. `npm run admin -- reset-password --email …` recovers a locked-out administrator; `npm run admin -- accounts` lists who has access.
+5. **Let the company leave with its data.** Administrators can download everything stored for their organisation from **Company settings → Download organisation data**.
+
+Before a company relies on the checklist, have a customs agent or other qualified person review the rules that apply to its goods: the ruleset is a careful reading of the published law, not legal advice (see [docs/LIMITATIONS.md](docs/LIMITATIONS.md)).
+
 ## Project layout
 
 ```
-server/            Express app (app.js), entry (index.js), auth, permissions, audit, storage, PDF, zip, seed, legacy import
+server/            Express app (app.js), entry (index.js), auth, permissions, audit, storage, PDF, zip, seed, legacy import,
+                   operator maintenance (maintenance.js) and command line (admin.js)
 server/db/         node:sqlite wrapper and SQL migrations
 server/services/   shipments (revisions, evaluation, evidence, review) and documents (versions, package)
 shared/            Model, validation and money math (shipment.js), reference data, rules engine, assistant guidance, legacy conversion

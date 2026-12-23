@@ -47,14 +47,17 @@ TradeGrid is a preparation and record-keeping workspace. It never grants customs
 ### Platform
 - **SQLite, single process.** Suitable for a pilot; not for multi-node deployment. PostgreSQL is a documented migration path, not implemented.
 - **Local file storage** on the server disk with signed links; no object storage, virus scanning or quarantine. Uploads are limited to PDF/PNG/JPEG by content signature and 5 MB.
-- **Local authentication only** (email + password, scrypt). No SSO, MFA, email delivery or self-service password reset: administrators issue reset tokens and invite codes out of band.
+- **Local authentication only** (email + password, scrypt). No SSO, MFA or email delivery. Password resets are not self-service: an administrator issues a reset token from Team & access, and the server operator can issue one from the command line when the only administrator is locked out. Invite codes and reset tokens are passed on by hand.
+- **Someone has to run the server.** TradeGrid is not a hosted service: a company, or an operator acting for several companies, installs it, sets up HTTPS, schedules backups and answers support requests. The Docker files are provided but have not been built on a Docker host.
+- **Sign-up is open by default.** Set `TRADEGRID_REGISTRATION=invite` on a company's own server, otherwise anyone who can reach it can create a separate organisation (they cannot see other organisations' data).
+- **Data protection is the operator's duty.** The records hold names, email addresses and telephone numbers of staff and trading partners. TradeGrid provides organisation-scoped access, an audit log and a data export, but no privacy notice, retention schedule or deletion of an organisation is built in; an operator covered by the Personal Data Protection Act 2010 must supply those.
 - **Audit log is append-only at the database level** (triggers). It is not tamper-proof against someone with write access to the database file or the server; there is no external anchoring or hash chaining.
 - **Rate limiting** is per process in the database (fixed window); it is not a substitute for a WAF.
 - **Search** is a simple `LIKE` over reference, invoice number and the JSON record; no full-text index.
-- **Idempotency keys** are kept indefinitely per organisation (small rows); no automatic purge yet.
+- **Housekeeping** removes expired sessions, reset tokens and rate-limit rows, and idempotency keys older than 30 days, at start and every six hours.
 - **Assistant** is static guidance plus deterministic explanations. No AI provider is integrated; adding one must keep deterministic checks authoritative and require confirmation before any data change.
 - **Customs worksheet** (Tools) is the prototype's in-tab worksheet, kept for continuity. Its drafts are not stored on the server and are not part of evidence or review.
-- **Plans page** shows operator-configured Stripe links only; no entitlement, webhook or payment enforcement exists.
+- **Plans page** is hidden until the operator configures Stripe payment links, and then shows those links only; no entitlement, webhook or payment enforcement exists.
 - **Freight-forwarder collaboration**, notifications and email are not implemented.
 - The browser UI has been exercised against the API through automated tests and manual checks; there is no browser-driven end-to-end test suite.
 

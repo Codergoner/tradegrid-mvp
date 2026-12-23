@@ -10,6 +10,7 @@ import { createStorage } from './storage.js'
 import { registerUser, hashPassword } from './auth.js'
 import { newId } from './http.js'
 import { now } from './db/index.js'
+import { assertSeedAllowed } from './maintenance.js'
 import * as shipments from './services/shipments.js'
 import * as documents from './services/documents.js'
 import { emptyShipment } from '../shared/shipment.js'
@@ -144,6 +145,7 @@ const summary = db => ({ users: db.get('SELECT COUNT(*) AS n FROM users').n, shi
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dotenv = path.join(process.cwd(), '.env')
   if (fs.existsSync(dotenv)) for (const line of fs.readFileSync(dotenv, 'utf8').split('\n')) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2') }
+  try { assertSeedAllowed(process.env, process.argv.slice(2)) } catch (error) { console.error(error.message); process.exit(1) }
   process.env.TRADEGRID_LINK_SECRET ||= crypto.randomBytes(32).toString('hex')
   const db = openDatabase()
   const storage = createStorage()

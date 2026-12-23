@@ -14,7 +14,9 @@ Copy `.env.example` to `.env` (the server loads it at startup; variables already
 | `TRADEGRID_SECURE_COOKIES=1` | When behind TLS | Forces `Secure` cookies without `NODE_ENV=production`. |
 | `TRADEGRID_TRUST_PROXY=1` | When behind a reverse proxy | Trust `X-Forwarded-For` so rate limiting sees client IPs. |
 | `TRADEGRID_ALLOWED_ORIGINS` | No | Extra origins permitted for state-changing requests (normally same-origin only). |
-| `STRIPE_*`, `TRADEGRID_BILLING_MODE` | No | Public Stripe payment links for the Plans page (no secret keys). |
+| `TRADEGRID_REGISTRATION` | No (default `open`) | `open`: anyone who can reach the server can create an organisation (a shared service). `invite`: the first organisation can be created, after that new accounts need an invite code (one company's own server). |
+| `TRADEGRID_OPERATOR_NAME`, `TRADEGRID_SUPPORT_EMAIL` | Recommended | Shown on the sign-in page and in the sidebar so users know who runs the server and where to ask for help. |
+| `STRIPE_*`, `TRADEGRID_BILLING_MODE` | No | Public Stripe payment links for the Plans page (no secret keys). The Plans page is hidden from the menu until a link is configured. |
 
 Secrets are read only on the server. The frontend bundle contains no secrets; confirm with `grep -r TRADEGRID_LINK_SECRET dist/` after a build (expect no matches).
 
@@ -33,14 +35,37 @@ Secrets are read only on the server. The frontend bundle contains no secrets; co
    User=tradegrid
    ```
 5. Put a TLS-terminating reverse proxy (nginx, Caddy) in front; set `TRADEGRID_TRUST_PROXY=1` and `TRADEGRID_SECURE_COOKIES=1`. Pass the `Host` header through unchanged (CSRF origin checks compare against it).
-6. First run: `npm run seed` only for demonstration environments. For a real pilot, open the app and register the first administrator (creates the organisation), then invite colleagues from **Team & access**.
+6. First run: open the app and register the first administrator (this creates the organisation), complete **Company settings**, then invite colleagues from **Team & access**. `npm run seed` is for demonstrations only: it creates accounts with a published password and refuses to run when `NODE_ENV=production`.
 7. Health check: `GET /api/health`.
+
+### Deployment with Docker
+
+`Dockerfile` and `docker-compose.yml` build one container that serves the API and the web app and keeps its data in the `tradegrid-data` volume (`/data`).
+
+```bash
+cp .env.example .env        # set TRADEGRID_LINK_SECRET; set TRADEGRID_REGISTRATION=invite for a single company
+docker compose up -d --build
+docker compose exec tradegrid node server/admin.js accounts
+```
+
+The container listens on `127.0.0.1:3001` and marks cookies `Secure`, so it must sit behind an HTTPS reverse proxy before anyone can sign in from another machine. A minimal Caddy site block is `tradegrid.example.com { reverse_proxy 127.0.0.1:3001 }`. These files were written for this release and have not been built on a Docker host yet: build once and sign in before giving the address to users.
+
+## Operator commands
+
+Run on the server, in the project folder (inside Docker: `docker compose exec tradegrid node server/admin.js …`). They work on the database directly and need no login.
+
+| Command | Purpose |
+|---|---|
+| `npm run admin -- accounts` | List every organisation, member, role and whether the account is active. |
+| `npm run admin -- reset-password --email person@company.com` | Print a one-hour, single-use reset token for someone who is locked out, including an organisation's only administrator. They enter it under **Have a reset token?** on the sign-in page. The token is recorded in the audit log as issued by the operator; its value is not. |
+| `npm run backup -- --out /backups` | Write a consistent database snapshot, a copy of the storage folder and a manifest into a new timestamped folder, while the app keeps running. |
+| `npm run admin -- purge` | Delete expired sessions, reset tokens, rate-limit rows and idempotency keys older than 30 days. The server also does this at start and every six hours; the audit log is never purged. |
 
 Scaling note: SQLite with WAL handles a pilot (tens of concurrent users, single process). Run exactly one API process per database file. For multi-process or multi-node deployments move to PostgreSQL (below).
 
 ## Backups
 
-Everything durable lives in two places: the SQLite database and the storage directory. Back them up together.
+Everything durable lives in two places: the SQLite database and the storage directory. Back them up together. The simplest way is `npm run backup -- --out /backups` from a daily cron job, which does both and writes a manifest; the commands below do the same by hand.
 
 ```bash
 # Consistent database snapshot while the app runs (requires the sqlite3 CLI) …
@@ -91,6 +116,9 @@ This is a defined path, not an implemented one; see the completion report.
 - [ ] `.env` with production secret, `NODE_ENV=production`, data directory on persistent storage
 - [ ] TLS in front, `Secure` cookies confirmed in the browser
 - [ ] Backup job scheduled and restore rehearsed
-- [ ] First administrator registered; seed accounts **not** present (`SELECT email FROM users`)
+- [ ] First administrator registered and Company settings completed; seed accounts **not** present (`npm run admin -- accounts` lists no `@example.com` address)
+- [ ] `TRADEGRID_REGISTRATION` chosen deliberately: `invite` unless this server is meant to take sign-ups from the public
+- [ ] `TRADEGRID_OPERATOR_NAME` and `TRADEGRID_SUPPORT_EMAIL` set, and someone reads that mailbox
+- [ ] Users told who holds their data, where it is stored and how to get a copy (Company settings → Download organisation data)
 - [ ] `npm test` passes on the deployed Node version
 - [ ] Regulatory sources page reviewed by a responsible person; ruleset review date acceptable for the pilot

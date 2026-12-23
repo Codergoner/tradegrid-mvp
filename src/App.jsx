@@ -19,6 +19,9 @@ export const useAuth = () => useContext(AuthContext)
 const NoticeContext = createContext(null)
 export const useNotices = () => useContext(NoticeContext)
 const ReferenceContext = createContext(null)
+const DeploymentContext = createContext(null)
+/** Public deployment settings from /api/config: operator contact, whether sign-up is open, whether plans are on sale. */
+export const useDeployment = () => useContext(DeploymentContext)
 export const useReference = () => useContext(ReferenceContext)
 
 // ---------- hash router ----------
@@ -49,11 +52,12 @@ window.addEventListener('beforeunload', event => { if (dirtyForms.size) { event.
 export default function App() {
   const [auth, setAuth] = useState(undefined)
   const [reference, setReference] = useState(null)
+  const [deployment, setDeployment] = useState(null)
   const [notices, setNotices] = useState([])
   const route = useRoute()
 
   const refresh = useCallback(async () => { try { setAuth(await api.get('/api/auth/me')) } catch { setAuth(null) } }, [])
-  useEffect(() => { refresh(); api.get('/api/reference').then(setReference).catch(() => {}) }, [refresh])
+  useEffect(() => { refresh(); api.get('/api/reference').then(setReference).catch(() => {}); api.get('/api/config').then(setDeployment).catch(() => {}) }, [refresh])
   const notify = useCallback((tone, text, options = {}) => { const id = Date.now() + Math.random(); setNotices(current => [...current.slice(-3), { id, tone, text, ...options }]); if (tone !== 'danger') setTimeout(() => setNotices(current => current.filter(n => n.id !== id)), 7000) }, [])
   const noticeApi = useMemo(() => ({ notify, success: text => notify('success', text), error: text => notify('danger', text), info: text => notify('info', text), warn: text => notify('warning', text) }), [notify])
   const can = useCallback(permission => Boolean(auth?.permissions?.includes(permission)), [auth])
@@ -63,23 +67,26 @@ export default function App() {
   const authRoutes = ['login', 'register', 'reset']
   if (!auth) {
     if (!authRoutes.includes(route.parts[0])) { navigate('/login'); return null }
-    return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><AuthPage mode={route.parts[0]} /></NoticeContext.Provider></AuthContext.Provider>
+    return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><DeploymentContext.Provider value={deployment}><AuthPage mode={route.parts[0]} /></DeploymentContext.Provider></NoticeContext.Provider></AuthContext.Provider>
   }
   if (authRoutes.includes(route.parts[0])) { navigate('/dashboard'); return null }
 
-  return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><ReferenceContext.Provider value={reference}>
+  return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><ReferenceContext.Provider value={reference}><DeploymentContext.Provider value={deployment}>
     <Shell route={route} notices={notices} dismiss={id => setNotices(current => current.filter(n => n.id !== id))} />
-  </ReferenceContext.Provider></NoticeContext.Provider></AuthContext.Provider>
+  </DeploymentContext.Provider></ReferenceContext.Provider></NoticeContext.Provider></AuthContext.Provider>
 }
 
 const NAV = [
   { group: 'Workspace', items: [['/dashboard', 'Dashboard', LayoutDashboard], ['/shipments', 'Shipments', Package], ['/shipments/new', 'New shipment', PackagePlus, 'shipments.write']] },
   { group: 'Organisation', items: [['/settings', 'Company settings', Building2], ['/team', 'Team & access', Users], ['/regulations', 'Regulatory sources', BookOpenCheck]] },
-  { group: 'Tools', items: [['/tools/customs', 'Customs worksheet', Stamp], ['/tools/billing', 'Plans', CreditCard]] }
+  { group: 'Tools', items: [['/tools/customs', 'Customs worksheet', Stamp], ['/tools/billing', 'Plans', CreditCard, null, 'billing']] }
 ]
 
 function Shell({ route, notices, dismiss }) {
   const { auth, can, signOut } = useAuth()
+  const deployment = useDeployment()
+  // The Plans page is only offered when the operator has connected payment links; otherwise there is nothing to buy.
+  const available = feature => !feature || (feature === 'billing' && Boolean(deployment?.billing?.connected))
   const [mobileNav, setMobileNav] = useState(false)
   const [assistant, setAssistant] = useState(false)
   const [assistantShipment, setAssistantShipment] = useState(null)
@@ -102,9 +109,9 @@ function Shell({ route, notices, dismiss }) {
     <div className={`nav-overlay ${mobileNav ? 'show' : ''}`} onClick={() => setMobileNav(false)}/>
     <aside className={`sidebar ${mobileNav ? 'open' : ''}`} aria-label="Main navigation">
       <div className="side-brand"><Brand/><button type="button" className="icon-btn mobile-only" aria-label="Close menu" onClick={() => setMobileNav(false)}><X/></button></div>
-      <nav>{NAV.map(group => <div key={group.group} className="nav-group"><span className="nav-group-label">{group.group}</span>{group.items.filter(([, , , permission]) => !permission || can(permission)).map(([path, label, Icon]) => <a key={path} href={`#${path}`} onClick={event => { event.preventDefault(); go(path) }} className={active(path) ? 'active' : ''} aria-current={active(path) ? 'page' : undefined}><Icon size={18} aria-hidden="true"/><span>{label}</span></a>)}</div>)}</nav>
+      <nav>{NAV.map(group => <div key={group.group} className="nav-group"><span className="nav-group-label">{group.group}</span>{group.items.filter(([, , , permission, feature]) => (!permission || can(permission)) && available(feature)).map(([path, label, Icon]) => <a key={path} href={`#${path}`} onClick={event => { event.preventDefault(); go(path) }} className={active(path) ? 'active' : ''} aria-current={active(path) ? 'page' : undefined}><Icon size={18} aria-hidden="true"/><span>{label}</span></a>)}</div>)}</nav>
       <div className="side-bottom">
-        <div className="side-note"><Sparkles size={16} aria-hidden="true"/><span>Preparation workspace. Not a customs authority; no filings are submitted.</span></div>
+        <div className="side-note"><Sparkles size={16} aria-hidden="true"/><span>Preparation workspace. Not a customs authority; no filings are submitted.{deployment?.operator?.supportEmail && <> Help: <a href={`mailto:${deployment.operator.supportEmail}`}>{deployment.operator.supportEmail}</a></>}</span></div>
         <div className="user-card"><div className="avatar" aria-hidden="true">{initials(auth.user.name)}</div><div className="user-meta"><b>{auth.user.name}</b><small>{auth.organization.name} · {roleLabel(auth.role)}</small></div><button type="button" className="icon-btn" aria-label="Sign out" title="Sign out" onClick={signOut}><LogOut size={17}/></button></div>
       </div>
     </aside>
