@@ -4,7 +4,7 @@ import { api } from '../api.js'
 import { Button, Field, Notice } from '../components/ui.jsx'
 import { useAuth, useDeployment, navigate, Brand } from '../App.jsx'
 
-export default function AuthPage({ mode }) {
+export default function AuthPage({ mode, sessionEnded }) {
   const { setAuth } = useAuth()
   const deployment = useDeployment()
   // On an invite-only server a new organisation can be created only until the first one exists.
@@ -45,6 +45,7 @@ export default function AuthPage({ mode }) {
       <form className="auth-card" onSubmit={submit} noValidate>
         <h2>{mode === 'login' ? 'Sign in' : mode === 'register' ? 'Create your account' : 'Set a new password'}</h2>
         {deployment?.storage?.ephemeral && <Notice tone="warning" title="Demonstration server">Everything stored here, including accounts, is erased whenever this server restarts. Do not enter real company records.</Notice>}
+        {sessionEnded && mode === 'login' && !error && <Notice tone="info" title="Your session has ended">Sign in again to continue.</Notice>}
         {error && <Notice tone="danger" onClose={() => setError(null)}>{error.message}</Notice>}
         {done && <Notice tone="success">{done} <a href="#/login">Sign in</a></Notice>}
         {mode === 'register' && <Field label="Your name" required>{props => <input {...props} value={form.name} onChange={e => update('name', e.target.value)} autoComplete="name" maxLength={200}/>}</Field>}

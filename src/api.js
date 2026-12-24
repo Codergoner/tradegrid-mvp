@@ -7,6 +7,12 @@ export class ApiError extends Error {
   fieldMessage(path) { return this.fields.find(f => f.path === path)?.message }
 }
 
+// A 401 from anywhere except the sign-in endpoints means the session ended (expired, revoked, or the server's data was reset).
+// The app listens for this event and returns to the sign-in page instead of leaving the user on a page that cannot load;
+// `write` tells it the user was saving something, so it keeps the page and what was typed.
+export const SIGNED_OUT_EVENT = 'tradegrid:signed-out'
+const announceSignedOut = (method, url) => { if (!String(url).startsWith('/api/auth/')) window.dispatchEvent(new CustomEvent(SIGNED_OUT_EVENT, { detail: { write: method !== 'GET' } })) }
+
 async function request(method, url, { body, raw, headers = {}, idempotencyKey } = {}) {
   const init = { method, headers: { 'X-Requested-With': 'TradeGrid', ...headers }, credentials: 'same-origin' }
   if (idempotencyKey) init.headers['Idempotency-Key'] = idempotencyKey
@@ -18,7 +24,7 @@ async function request(method, url, { body, raw, headers = {}, idempotencyKey } 
   if (response.status === 204) return null
   if (type.includes('application/json')) {
     const data = await response.json()
-    if (!response.ok) throw new ApiError(response.status, data)
+    if (!response.ok) { if (response.status === 401) announceSignedOut(method, url); throw new ApiError(response.status, data) }
     return data
   }
   if (!response.ok) throw new ApiError(response.status, { error: `Request failed (${response.status}).` })

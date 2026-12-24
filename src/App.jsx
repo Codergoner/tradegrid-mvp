@@ -1,6 +1,6 @@
 import { Component, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { LayoutDashboard, Package, PackagePlus, Building2, Users, BookOpenCheck, Stamp, CreditCard, Sparkles, Menu, X, LogOut, CircleHelp, ChevronRight } from 'lucide-react'
-import { api } from './api.js'
+import { api, SIGNED_OUT_EVENT } from './api.js'
 import { Button, Notice, LoadingState } from './components/ui.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
@@ -60,6 +60,23 @@ export default function App() {
   useEffect(() => { refresh(); api.get('/api/reference').then(setReference).catch(() => {}); api.get('/api/config').then(setDeployment).catch(() => {}) }, [refresh])
   const notify = useCallback((tone, text, options = {}) => { const id = Date.now() + Math.random(); setNotices(current => [...current.slice(-3), { id, tone, text, ...options }]); if (tone !== 'danger') setTimeout(() => setNotices(current => current.filter(n => n.id !== id)), 7000) }, [])
   const noticeApi = useMemo(() => ({ notify, success: text => notify('success', text), error: text => notify('danger', text), info: text => notify('info', text), warn: text => notify('warning', text) }), [notify])
+  // When the server stops recognising the session, go back to sign-in. If the user was saving something or a form has
+  // unsaved input, stay on the page instead and say how to keep it: signing in again in another tab restores the
+  // session for this one.
+  const [sessionEnded, setSessionEnded] = useState(false)
+  useEffect(() => {
+    let lastWarned = 0
+    const onSignedOut = event => {
+      if (event.detail?.write || hasUnsavedChanges()) {
+        if (Date.now() - lastWarned > 10_000) { lastWarned = Date.now(); notify('danger', 'Your session has ended, so nothing was saved. To keep what you typed, sign in again in another browser tab and then try again here.') }
+        return
+      }
+      setSessionEnded(true); setAuth(null)
+    }
+    window.addEventListener(SIGNED_OUT_EVENT, onSignedOut)
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, onSignedOut)
+  }, [notify])
+  useEffect(() => { if (auth) setSessionEnded(false) }, [auth])
   const can = useCallback(permission => Boolean(auth?.permissions?.includes(permission)), [auth])
   const authValue = useMemo(() => ({ auth, can, refresh, setAuth, signOut: async () => { try { await api.post('/api/auth/logout') } catch { /* ignore */ } setAuth(null); navigate('/login') } }), [auth, can, refresh])
 
@@ -67,7 +84,7 @@ export default function App() {
   const authRoutes = ['login', 'register', 'reset']
   if (!auth) {
     if (!authRoutes.includes(route.parts[0])) { navigate('/login'); return null }
-    return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><DeploymentContext.Provider value={deployment}><AuthPage mode={route.parts[0]} /></DeploymentContext.Provider></NoticeContext.Provider></AuthContext.Provider>
+    return <AuthContext.Provider value={authValue}><NoticeContext.Provider value={noticeApi}><DeploymentContext.Provider value={deployment}><AuthPage mode={route.parts[0]} sessionEnded={sessionEnded} /></DeploymentContext.Provider></NoticeContext.Provider></AuthContext.Provider>
   }
   if (authRoutes.includes(route.parts[0])) { navigate('/dashboard'); return null }
 

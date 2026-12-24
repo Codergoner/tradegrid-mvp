@@ -1,10 +1,12 @@
 {
   "name": "tradegrid",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "private": true,
   "type": "module",
   "description": "Export documentation and compliance-workflow workspace for Malaysian SMEs (pilot).",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "concurrently -n api,web -c blue,cyan \"node server/index.js\" \"vite\"",
     "server": "node server/index.js",
@@ -25,9 +27,7 @@
     "validate:usability": "node evaluation/validation/usability.mjs analyse",
     "register": "node scripts/write-register.mjs",
     "test:unit": "node --test tests/model.test.js tests/rules.test.js tests/pdf.test.js",
-    "test:api": "node --test tests/api.test.js tests/workflow.test.js",
-    "build:worker": "vite build --config vite.worker.config.js",
-    "preview:worker": "node scripts/preview-worker.mjs"
+    "test:api": "node --test tests/api.test.js tests/workflow.test.js"
   },
   "dependencies": {
     "express": "^5.1.0",
@@ -37,7 +37,6 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@openai/sites-vite-plugin": "0.2.0",
     "@vitejs/plugin-react": "^6.0.5",
     "concurrently": "^9.1.2",
     "vite": "^8.0.14"

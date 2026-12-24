@@ -11,7 +11,7 @@ import { CONTROLS, HS_INDICATORS, hsControlHints, indicator } from './controls.j
 import { matchProhibitionOrder, describeOrderHit } from './prohibition-match.js'
 import { AGREEMENTS } from './fta.js'
 import {
-  APPLIES, UNKNOWN, NOT_APPLICABLE, evaluateControl, evaluateAbsoluteProhibition, evaluateDestinationLicence, evaluateDeclaration, evaluateSpecialProcedure, evaluateProhibitedScreening, evaluateExportDuty,
+  APPLIES, UNKNOWN, evaluateControl, evaluateAbsoluteProhibition, evaluateDestinationLicence, evaluateDeclaration, evaluateSpecialProcedure, evaluateProhibitedScreening, evaluateExportDuty,
   evaluateStrategic, evaluateEndUserScreening, evaluatePlantAnimal, evaluateFoodQuestion, evaluateDangerousGoods, evaluateWoodPackaging,
   evaluateTransportDocument, evaluatePreferentialOrigin, evaluateNonPreferentialOrigin, evaluateDestination, evaluateDestinationGoods, evaluateDestinationFood
 } from './rule-logic.js'

@@ -158,7 +158,7 @@ test('uploads are validated by content, size and count; filenames are sanitised'
   assert.equal(big.status, 413)
   const ok = await orgA.ops.upload(url, PDF_BYTES, { 'Content-Type': 'application/pdf', 'X-File-Name': encodeURIComponent('../../etc/passwd\r\n.pdf') })
   assert.equal(ok.status, 201)
-  assert.ok(!/[\/\\\r\n]/.test(ok.data.attachments[0].name) && ok.data.attachments[0].name.endsWith('.pdf'), ok.data.attachments[0].name)
+  assert.ok(!/[/\\\r\n]/.test(ok.data.attachments[0].name) && ok.data.attachments[0].name.endsWith('.pdf'), ok.data.attachments[0].name)
   assert.ok(!fs.existsSync(`${server.storage.dir}/etc`))
 })
 

@@ -40,7 +40,6 @@ const describeHits = (shipment, indexes, prefixes) => indexes.map(i => `${lineNo
  * not_applicable – every line has an HS code and none is declared or indicated
  */
 export function evaluateControl(shipment, controlId, { applies, subject }) {
-  const control = controlById(controlId)
   const lines = products(shipment)
   if (!lines.length) return UNKNOWN('No product lines have been entered yet.', ['products'])
   const states = lines.map((product, index) => ({ index, product, ...lineControlState(product, controlId) }))

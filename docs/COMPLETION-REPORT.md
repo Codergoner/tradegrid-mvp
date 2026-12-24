@@ -2,6 +2,18 @@
 
 Date: 2026-10-27. Scope: the "TradeGrid — Complete Product and Development Prompt" brief, applied to the `tradegrid-site` prototype.
 
+## 0b. Release 3.1.1 (2026-12-24): submission housekeeping
+
+No rule, source or label changed; `npm run evaluate` and `npm run evaluate:baseline` give the same outcomes as 3.1.0. The application's behaviour changed in one place, the first item below.
+
+- **Expired sessions.** When a session ended while the application was open, pages showed "Something went wrong: Sign in to continue" with a retry button that could not work. The application now returns to the sign-in page and says the session has ended; if the user was saving or has unsaved input it stays on the page, keeps what was typed and explains how to sign in again without losing it. Checked by hand in the browser; there is no automated browser test.
+- **Unused files removed.** The starter-template files left from the July prototype's hosting (`app/`, `worker/`, `db/`, `drizzle/`, `examples/`, `build/`, the Next.js, TypeScript, Drizzle and ESLint configuration, four unused images) and the prototype's stateless hosted-worker path (`server/api.js`, `server/sites-worker.js`, `vite.worker.config.js`, `scripts/preview-worker.mjs`, `shared/workspace.js`) were not reachable from the application, the tests or any script. The July prototype remains available unmodified at commit `a3c4e44` and as the frozen baseline under `evaluation/baselines/`.
+- **Dependencies.** The hosting plug-in used only by that path was dropped, and development dependencies were updated within their declared ranges (`npm audit fix`); `npm audit` reported no known vulnerabilities on this date.
+- **Code.** Four unused imports and one unused variable were removed after a lint pass.
+- **Checked from a fresh clone.** `npm ci`, `npm test`, `npm run build`, both evaluation commands and `npm run seed` were run on a clean copy of the repository.
+
+Tests: 108 pass (90 at release 3.1.0; the others were added by the later commits of 23 December 2026, mainly the baseline comparison and the two validation kits).
+
 ## 0a. Release 3.1.0 (2026-12-23): running it for a real company
 
 The ruleset is unchanged. This release closes the gaps found by signing up as a new company on an empty database and asking what the person running the server would need.

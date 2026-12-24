@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { startServer, registerOrg } from './helpers.js'
-import { TASK, TASKS, taskShipment, answerKey, taskCard, facilitatorKey, questionnaire, susScore, describe, completionInterval, adjective, acceptability, parseResponses, analyse, resultsMarkdown, writeKit, analyseFolder, RESPONSE_COLUMNS, SUS_ITEMS } from '../evaluation/validation/usability.mjs'
+import { TASK, TASKS, taskShipment, answerKey, taskCard, facilitatorKey, questionnaire, susScore, describe, completionInterval, adjective, acceptability, parseResponses, writeKit, analyseFolder, RESPONSE_COLUMNS, SUS_ITEMS } from '../evaluation/validation/usability.mjs'
 
 test('every task in the script can be completed in the application, and the answer key matches what it shows', async () => {
   const server = await startServer()

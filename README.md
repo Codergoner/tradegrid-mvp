@@ -4,6 +4,8 @@ TradeGrid is an export-documentation and compliance-workflow workspace for Malay
 
 **Status: ready for a supervised pilot with a real company, not a production-certified compliance platform.** TradeGrid assists with preparation and record-keeping. It does not submit customs declarations, issue permits, certify origin, calculate duties or guarantee legal compliance. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and [docs/COMPLETION-REPORT.md](docs/COMPLETION-REPORT.md) before relying on it.
 
+A demonstration instance runs at <https://tradegrid-mvp.onrender.com>. It is on a free host that erases all data whenever it restarts, so create an account there only to look around.
+
 ## What it does
 
 Workflow: **Create shipment → enter products → evaluate requirements → prepare documents → record supporting evidence → internal review → export document package**
@@ -42,13 +44,26 @@ Production-style run:
 npm run build && NODE_ENV=production npm start   # serves dist/ and the API on PORT (default 3001)
 ```
 
-Tests (unit, API/security, end-to-end workflow, operations, PDF): `npm test`. PDF text assertions are stronger when `pdftotext` is on PATH.
+Tests: `npm test` runs 108 automated tests (data model and arithmetic, rules and register, API and security, workflow, operations, PDF, baseline comparison, validation instruments) in a few seconds. PDF text assertions are stronger when `pdftotext` is on PATH. In a copy without git history (a source archive, not a clone) one test is skipped: it compares the frozen July baseline with the commit it came from.
 
 Import prototype data (`server/data/shipments.json` or a `tradegrid-workspace-v1` backup) into an organisation:
 
 ```bash
 npm run import:legacy -- --file server/data/shipments.json --user ops@example.com
 ```
+
+## Reproducing the evaluation
+
+Every figure in [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/BASELINE-COMPARISON.md](docs/BASELINE-COMPARISON.md) comes from these commands. They need no database, no network and no seed data.
+
+```bash
+npm test                    # 108 tests; includes the scenario regression and the baseline check
+npm run evaluate            # 50 labelled shipments x 55 rules = 2,750 decisions; rewrites docs/EVALUATION.md
+npm run evaluate:baseline   # the same shipments through the July prototype and the October engine
+npm run register            # regenerates docs/LEGAL-REGISTER.md from shared/sources.js and shared/rules.js
+```
+
+Expected: the current engine returns the labelled outcome for 2,750 of 2,750 decisions; the July prototype raises 219 and the October engine 325 of the 635 requirements the labels expect. Only the timing lines change between runs. The labels were written by the developer, so this shows that the engine does what was specified, not that the specification is legally correct; [docs/evidence/](docs/evidence/README.md) holds the kits for an independent check, which has not been run.
 
 ## Running it for a real company
 
@@ -69,14 +84,20 @@ server/            Express app (app.js), entry (index.js), auth, permissions, au
                    operator maintenance (maintenance.js) and command line (admin.js)
 server/db/         node:sqlite wrapper and SQL migrations
 server/services/   shipments (revisions, evaluation, evidence, review) and documents (versions, package)
-shared/            Model, validation and money math (shipment.js), reference data, rules engine, assistant guidance, legacy conversion
+shared/            Code that runs in both browser and server: shipment model, validation and money math (shipment.js),
+                   rules engine (rules.js, rule-logic.js), legal register (sources.js), goods controls (controls.js),
+                   Prohibition of Exports Order data and matcher, trade agreements (fta.js), destination profiles, guidance
 src/               React UI (pages/, components/), api client, styles
-tests/             node:test suites (model, rules, pdf, api/security, workflow) and helpers
-docs/              API, operations/deployment, limitations matrix, completion report
+tests/             node:test suites (model, rules, ruleset, pdf, api/security, workflow, operations, baseline, validation kits)
+evaluation/        50 labelled scenarios (scenarios.js), the evaluation and baseline runners, frozen copies of the two
+                   earlier versions (baselines/), and the expert-check and usability-test kits (validation/)
+scripts/           Generators for the legal register and the diagrams
+docs/              API, operations/deployment, legal register, evaluation, baseline comparison, limitations, completion report,
+                   and the evidence pack (evidence/: figures, screenshots, validation kits)
 assets/fonts/      Noto Sans (OFL) embedded in PDFs
 ```
 
-`server/api.js`, `server/sites-worker.js`, `worker/` and `vite.worker.config.js` are the legacy stateless hosted-worker path from the prototype; they are not part of the pilot build and only expose read-only reference endpoints.
+The server needs no build step and no external service: `server/` and `shared/` run as written on Node.js, and `npm run build` only bundles the browser application into `dist/`.
 
 ## Roles
 

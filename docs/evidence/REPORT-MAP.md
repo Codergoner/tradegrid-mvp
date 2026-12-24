@@ -147,10 +147,10 @@ The template asks you to note these. The repository shows how the system changed
 
 State this accurately in the report and check Sunway's and your supervisor's rules on AI tools before you submit. The facts:
 
-- From release 3.0.0 onward, code, the legal register, tests, the evaluation, this evidence pack and the documentation under `docs/` were produced with an AI coding assistant (Claude Code) working under your direction. The four commits of 23 December 2026 carry a `Co-Authored-By: Claude` line in the public history, so this is visible to anyone who looks.
+- From release 3.0.0 onward, code, the legal register, tests, the evaluation, this evidence pack and the documentation under `docs/` were produced with an AI coding assistant (Claude Code) working under your direction. The commits from 23 December 2026 onwards carry a `Co-Authored-By: Claude` line in the public history, so this is visible to anyone who looks.
 - This repository does not record how the July prototype or the October version were written. You know; say so accurately.
 - Legal sources were located and read by the assistant and recorded with their verification status. No human with legal or customs training has reviewed them.
-- No report text has been written by the assistant. This file and the other documents under `docs/` are project documentation; copying them into the report would count towards similarity and would not be your own writing.
+- Any AI assistance with the report text is to be declared in the report itself. This file and the other documents under `docs/` are project documentation; copying them into the report would count towards similarity and would not be your own writing.
 
 ## Format rules from the template
 
