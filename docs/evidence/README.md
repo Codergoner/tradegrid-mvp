@@ -1,10 +1,9 @@
 # Evidence pack
 
-Material for the CP2 final report, generated from the code so it cannot drift from the software. Start with `REPORT-MAP.md`.
+Material for the CP2 final report, generated from the code so it cannot drift from the software.
 
 | Item | File | Regenerate with |
 |---|---|---|
-| Map of evidence to report sections, and what is still missing | `REPORT-MAP.md` | written by hand |
 | Figure 3.1, system architecture | `figures/fig-3-1-architecture.png` (`.svg` for editing) | `npm run figures` |
 | Figure 3.2, shipment review workflow | `figures/fig-3-2-review-workflow.png` | `npm run figures` |
 | Figure 4.1, requirements raised by each version | `figures/fig-4-1-baseline-comparison.png` | `npm run figures` |
